@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { Spin } from "antd";
 import { UIButton } from "../../../shared/ui/UIButton";
-import { useCarwashesQuery } from "../../../entities/carwash/model/queries";
+import { useCarwashesByCityQuery } from "../../../entities/carwash/model/queries";
 import { Filters } from "../../../features/filters";
 import { Search } from "../../../features/search";
 import { Sort } from "../../../features/sort";
@@ -26,10 +26,10 @@ export const CarWashesPage = () => {
   const [searchValue, setSearchValue] = useState("");
   const [sorting, setSorting] = useState<SortPriceValue>(null);
 
-  const query = useCarwashesQuery();
+  const cityId = useSelectedCity((state) => state.cityId);
+  const query = useCarwashesByCityQuery(cityId);
   const carwashes = useCarwashes((state) => state.carwashes);
   const isInitialized = useCarwashes((state) => state.isInitialized);
-  const cityId = useSelectedCity((state) => state.cityId);
 
   const defaultPriceRange = useMemo(() => {
     return getPriceRange(carwashes);
@@ -37,10 +37,7 @@ export const CarWashesPage = () => {
 
   const filteredCarwashes = useMemo(() => {
     const searchTerm = normalizedSearchValue(searchValue);
-    const carwashesInCity = carwashes.filter(
-      (carwash) => carwash.cityId === cityId,
-    );
-    const carwashesByFilters = filterCarwashes(carwashesInCity, filters);
+    const carwashesByFilters = filterCarwashes(carwashes, filters);
 
     return carwashesByFilters.filter((carwash) => {
       const searchableText = normalizedSearchValue(
@@ -49,20 +46,7 @@ export const CarWashesPage = () => {
 
       return searchableText.includes(searchTerm);
     });
-  }, [carwashes, filters, cityId, searchValue]);
-
-  // const filteredCarwashes = useMemo(() => {
-  //   const searchTerm = normalizedSearchValue(searchValue);
-  //   const carwashesByFilters = filterCarwashes(carwashes, filters);
-
-  //   return carwashesByFilters.filter((carwash) => {
-  //     const searchableText = normalizedSearchValue(
-  //       `${carwash.name} ${carwash.location.city} ${carwash.location.address}`,
-  //     );
-
-  //     return searchableText.includes(searchTerm);
-  //   });
-  // }, [carwashes, filters, searchValue]);
+  }, [carwashes, filters, searchValue]);
 
   const sortedCarwashes = useMemo(() => {
     return getSortingCarwashes(filteredCarwashes, sorting);

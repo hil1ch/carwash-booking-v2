@@ -120,11 +120,14 @@ export const getCarwashes = (signal?: AbortSignal): Promise<ICarwashDto[]> =>
 export const getCities = (signal?: AbortSignal): Promise<CityDto[]> =>
   apiRequest<CityDto[]>("/cities", { signal });
 
+export const getCarwashesByCityId = (
+  cityId: number,
+  signal?: AbortSignal,
+): Promise<ICarwashDto[]> =>
+  apiRequest<ICarwashDto[]>(`/carwashes?cityId=${cityId}`, { signal });
+
 export const getCarwashById = (
   id: number,
   signal?: AbortSignal,
 ): Promise<ICarwashDto> =>
   apiRequest<ICarwashDto>(`/carwashes/${id}`, { signal });
-
-// export const getCarwashesByCityId = (signal?: AbortSignal, cityId: number): Promise<ICarwashDto[]> =>
-// apiRequest<ICarwashDto[]>(`/carwashes?cityId=${cityId}`, { signal });

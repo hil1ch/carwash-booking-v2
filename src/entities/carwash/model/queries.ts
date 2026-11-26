@@ -1,10 +1,16 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getCarwashes, getCarwashById } from "../../../shared/api/generated";
+import {
+  getCarwashes,
+  getCarwashesByCityId,
+  getCarwashById,
+} from "../../../shared/api/generated";
 import { useCarwashes } from "./carwashes.store";
 
 export const carwashQueryKeys = {
   all: ["carwashes"] as const,
+  byCity: (cityId: number | null) =>
+    [...carwashQueryKeys.all, "city", cityId] as const,
   detail: (id: number | undefined) =>
     [...carwashQueryKeys.all, "detail", id] as const,
 };
@@ -14,6 +20,29 @@ export const useCarwashesQuery = () => {
   const query = useQuery({
     queryKey: carwashQueryKeys.all,
     queryFn: ({ signal }) => getCarwashes(signal),
+  });
+
+  useEffect(() => {
+    if (query.data) {
+      setCarwashes(query.data);
+    }
+  }, [query.data, setCarwashes]);
+
+  return query;
+};
+
+export const useCarwashesByCityQuery = (cityId: number | null) => {
+  const setCarwashes = useCarwashes((state) => state.setCarwashes);
+  const query = useQuery({
+    queryKey: carwashQueryKeys.byCity(cityId),
+    queryFn: ({ signal }) => {
+      if (cityId === null) {
+        throw new Error("Не выбран город");
+      }
+
+      return getCarwashesByCityId(cityId, signal);
+    },
+    enabled: cityId !== null,
   });
 
   useEffect(() => {
