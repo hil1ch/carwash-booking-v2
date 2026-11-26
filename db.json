@@ -22,9 +22,42 @@
       "email": "owner3@example.com"
     }
   ],
+  "cities": [
+    {
+      "id": 1,
+      "name": "Екатеринбург",
+      "latitude": 56.8389,
+      "longitude": 60.6057
+    },
+    {
+      "id": 2,
+      "name": "Москва",
+      "latitude": 55.7558,
+      "longitude": 37.6173
+    },
+    {
+      "id": 3,
+      "name": "Санкт-Петербург",
+      "latitude": 59.9343,
+      "longitude": 30.3351
+    },
+    {
+      "id": 4,
+      "name": "Новосибирск",
+      "latitude": 55.0084,
+      "longitude": 82.9357
+    },
+    {
+      "id": 5,
+      "name": "Казань",
+      "latitude": 55.7961,
+      "longitude": 49.1064
+    }
+  ],
   "carwashes": [
     {
       "id": 1,
+      "cityId": 1,
       "ownerId": 1,
       "name": "Аква Парк на Малышева",
       "description": "Ручная мойка с бережной сушкой и зоной ожидания для клиентов.",
@@ -107,6 +140,7 @@
     },
     {
       "id": 2,
+      "cityId": 1,
       "ownerId": 1,
       "name": "Аква Парк на Восточной",
       "description": "Автомойка с отдельными постами для комплексного ухода за автомобилем.",
@@ -180,6 +214,7 @@
     },
     {
       "id": 3,
+      "cityId": 1,
       "ownerId": 2,
       "name": "Чистый Город на Луначарского",
       "description": "Круглосуточные посты и предварительная запись на детейлинг-услуги.",
@@ -262,6 +297,7 @@
     },
     {
       "id": 4,
+      "cityId": 1,
       "ownerId": 2,
       "name": "Чистый Город на Щербакова",
       "description": "Семейная автомойка с комнатой ожидания и детским уголком.",
@@ -334,6 +370,7 @@
     },
     {
       "id": 5,
+      "cityId": 1,
       "ownerId": 3,
       "name": "Блеск Авто на Белинского",
       "description": "Детейлинг-центр с защитными покрытиями и услугами для салона.",
@@ -413,6 +450,306 @@
           "tags": ["Салон", "Запись"]
         }
       ]
+    },
+    {
+          "id": 6,
+          "cityId": 2,
+          "ownerId": 1,
+          "name": "WashNow Москва — Центр",
+          "description": "Тестовая автомойка в центре Москвы.",
+          "price": 900,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Москва",
+            "address": "ул. Центральная, 1",
+            "latitude": 55.7558,
+            "longitude": 37.6173
+          },
+          "phone": "+7 495 000-00-01",
+          "email": "moscow-center@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 16, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 900, "durationMinutes": 40, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 7,
+          "cityId": 2,
+          "ownerId": 2,
+          "name": "WashNow Москва — Север",
+          "description": "Тестовая автомойка на севере Москвы.",
+          "price": 750,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Самообслуживание"],
+          "isFavorite": false,
+          "location": {
+            "city": "Москва",
+            "address": "ул. Северная, 12",
+            "latitude": 55.8062,
+            "longitude": 37.5156
+          },
+          "phone": "+7 495 000-00-02",
+          "email": "moscow-north@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "09:00",
+          "closingTime": "23:00",
+          "breaks": [],
+          "services": [{ "id": 17, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 750, "durationMinutes": 30, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 8,
+          "cityId": 2,
+          "ownerId": 3,
+          "name": "WashNow Москва — Юг",
+          "description": "Тестовая автомойка на юге Москвы.",
+          "price": 1200,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Москва",
+            "address": "ул. Южная, 24",
+            "latitude": 55.6502,
+            "longitude": 37.6204
+          },
+          "phone": "+7 495 000-00-03",
+          "email": "moscow-south@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 18, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1200, "durationMinutes": 60, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 9,
+          "cityId": 3,
+          "ownerId": 1,
+          "name": "WashNow Санкт-Петербург — Центр",
+          "description": "Тестовая автомойка в центре Санкт-Петербурга.",
+          "price": 850,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Санкт-Петербург",
+            "address": "Невский проспект, 1",
+            "latitude": 59.9343,
+            "longitude": 30.3351
+          },
+          "phone": "+7 812 000-00-01",
+          "email": "spb-center@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 19, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 850, "durationMinutes": 40, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 10,
+          "cityId": 3,
+          "ownerId": 2,
+          "name": "WashNow Санкт-Петербург — Север",
+          "description": "Тестовая автомойка на севере Санкт-Петербурга.",
+          "price": 700,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Самообслуживание"],
+          "isFavorite": false,
+          "location": {
+            "city": "Санкт-Петербург",
+            "address": "ул. Северная, 15",
+            "latitude": 60.0396,
+            "longitude": 30.3347
+          },
+          "phone": "+7 812 000-00-02",
+          "email": "spb-north@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "09:00",
+          "closingTime": "23:00",
+          "breaks": [],
+          "services": [{ "id": 20, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 700, "durationMinutes": 30, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 11,
+          "cityId": 3,
+          "ownerId": 3,
+          "name": "WashNow Санкт-Петербург — Юг",
+          "description": "Тестовая автомойка на юге Санкт-Петербурга.",
+          "price": 1150,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Санкт-Петербург",
+            "address": "пр. Южный, 20",
+            "latitude": 59.8511,
+            "longitude": 30.3006
+          },
+          "phone": "+7 812 000-00-03",
+          "email": "spb-south@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 21, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1150, "durationMinutes": 60, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 12,
+          "cityId": 4,
+          "ownerId": 1,
+          "name": "WashNow Новосибирск — Центр",
+          "description": "Тестовая автомойка в центре Новосибирска.",
+          "price": 700,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Новосибирск",
+            "address": "Красный проспект, 1",
+            "latitude": 55.0084,
+            "longitude": 82.9357
+          },
+          "phone": "+7 383 000-00-01",
+          "email": "novosibirsk-center@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 22, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 700, "durationMinutes": 40, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 13,
+          "cityId": 4,
+          "ownerId": 2,
+          "name": "WashNow Новосибирск — Север",
+          "description": "Тестовая автомойка на севере Новосибирска.",
+          "price": 600,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Самообслуживание"],
+          "isFavorite": false,
+          "location": {
+            "city": "Новосибирск",
+            "address": "ул. Северная, 16",
+            "latitude": 55.0802,
+            "longitude": 82.9201
+          },
+          "phone": "+7 383 000-00-02",
+          "email": "novosibirsk-north@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "09:00",
+          "closingTime": "23:00",
+          "breaks": [],
+          "services": [{ "id": 23, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 600, "durationMinutes": 30, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 14,
+          "cityId": 4,
+          "ownerId": 3,
+          "name": "WashNow Новосибирск — Юг",
+          "description": "Тестовая автомойка на юге Новосибирска.",
+          "price": 1000,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Новосибирск",
+            "address": "ул. Южная, 19",
+            "latitude": 54.9508,
+            "longitude": 82.9271
+          },
+          "phone": "+7 383 000-00-03",
+          "email": "novosibirsk-south@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 24, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1000, "durationMinutes": 60, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 15,
+          "cityId": 5,
+          "ownerId": 1,
+          "name": "WashNow Казань — Центр",
+          "description": "Тестовая автомойка в центре Казани.",
+          "price": 750,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Казань",
+            "address": "ул. Центральная, 3",
+            "latitude": 55.7961,
+            "longitude": 49.1064
+          },
+          "phone": "+7 843 000-00-01",
+          "email": "kazan-center@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 25, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 750, "durationMinutes": 40, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 16,
+          "cityId": 5,
+          "ownerId": 2,
+          "name": "WashNow Казань — Север",
+          "description": "Тестовая автомойка на севере Казани.",
+          "price": 650,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Самообслуживание"],
+          "isFavorite": false,
+          "location": {
+            "city": "Казань",
+            "address": "ул. Северная, 8",
+            "latitude": 55.8502,
+            "longitude": 49.1066
+          },
+          "phone": "+7 843 000-00-02",
+          "email": "kazan-north@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "09:00",
+          "closingTime": "23:00",
+          "breaks": [],
+          "services": [{ "id": 26, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 650, "durationMinutes": 30, "isActive": true }],
+          "reviews": []
+        },
+        {
+          "id": 17,
+          "cityId": 5,
+          "ownerId": 3,
+          "name": "WashNow Казань — Юг",
+          "description": "Тестовая автомойка на юге Казани.",
+          "price": 1100,
+          "image": ["/src/entities/carwash/assets/carwash-example.webp"],
+          "washWays": ["Ручная", "Автоматическая"],
+          "isFavorite": false,
+          "location": {
+            "city": "Казань",
+            "address": "ул. Южная, 10",
+            "latitude": 55.7358,
+            "longitude": 49.1291
+          },
+          "phone": "+7 843 000-00-03",
+          "email": "kazan-south@example.com",
+          "workingDays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+          "openingTime": "08:00",
+          "closingTime": "22:00",
+          "breaks": [],
+          "services": [{ "id": 27, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1100, "durationMinutes": 60, "isActive": true }],
+      "reviews": []
     }
   ]
 }

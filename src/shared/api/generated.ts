@@ -34,6 +34,13 @@ export type CarwashLocation = {
   longitude: number;
 };
 
+export type CityDto = {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+};
+
 export type CarwashBreak = {
   start: string;
   end: string;
@@ -54,6 +61,7 @@ export type CarwashReview = {
 
 export type ICarwashDto = {
   id: number;
+  cityId: number;
   ownerId: number;
   name: string;
   description: string;
@@ -74,6 +82,7 @@ export type ICarwashDto = {
 
 export type ICreateCarwashDto = {
   id: number;
+  cityId: number;
   ownerId: number;
   name: string;
   description: string;
@@ -90,6 +99,7 @@ export type ICreateCarwashDto = {
 };
 
 export type IUpdateCarwashDto = {
+  cityId: number;
   name: string;
   description: string;
   price: number;
@@ -107,8 +117,14 @@ export type IUpdateCarwashDto = {
 export const getCarwashes = (signal?: AbortSignal): Promise<ICarwashDto[]> =>
   apiRequest<ICarwashDto[]>("/carwashes", { signal });
 
+export const getCities = (signal?: AbortSignal): Promise<CityDto[]> =>
+  apiRequest<CityDto[]>("/cities", { signal });
+
 export const getCarwashById = (
   id: number,
   signal?: AbortSignal,
 ): Promise<ICarwashDto> =>
   apiRequest<ICarwashDto>(`/carwashes/${id}`, { signal });
+
+// export const getCarwashesByCityId = (signal?: AbortSignal, cityId: number): Promise<ICarwashDto[]> =>
+// apiRequest<ICarwashDto[]>(`/carwashes?cityId=${cityId}`, { signal });

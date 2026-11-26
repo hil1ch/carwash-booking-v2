@@ -7,6 +7,7 @@ import { Link } from "react-router";
 import { UIBadge } from "../../../shared/ui/UIBadge";
 
 import { MENU_ITEMS } from "../config/menu-items";
+import { SelectCity } from "../../../features/select-city";
 
 export const Header = () => {
   const favoriteCount = useCarwashes(
@@ -20,6 +21,7 @@ export const Header = () => {
           <img src={headerImage} alt="Логотип" width={36} />
           <span className="text-xl font-semibold">WashNow</span>
         </Link>
+        <SelectCity />
         <nav className="flex items-center gap-6">
           {MENU_ITEMS.map((item) => (
             <UIButton

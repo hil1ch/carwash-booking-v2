@@ -19,6 +19,7 @@ import {
 } from "../../../features/filters/model/filterCarwashes";
 import { useCarwashes } from "../../../entities/carwash/model/carwashes.store";
 import { PAGINATION_PAGE_SIZE } from "../../../shared/constants/paginationPageSize";
+import { useSelectedCity } from "../../../entities/city";
 
 export const CarWashesPage = () => {
   const filters = useFilters((state) => state.filters);
@@ -28,6 +29,7 @@ export const CarWashesPage = () => {
   const query = useCarwashesQuery();
   const carwashes = useCarwashes((state) => state.carwashes);
   const isInitialized = useCarwashes((state) => state.isInitialized);
+  const cityId = useSelectedCity((state) => state.cityId);
 
   const defaultPriceRange = useMemo(() => {
     return getPriceRange(carwashes);
@@ -35,7 +37,10 @@ export const CarWashesPage = () => {
 
   const filteredCarwashes = useMemo(() => {
     const searchTerm = normalizedSearchValue(searchValue);
-    const carwashesByFilters = filterCarwashes(carwashes, filters);
+    const carwashesInCity = carwashes.filter(
+      (carwash) => carwash.cityId === cityId,
+    );
+    const carwashesByFilters = filterCarwashes(carwashesInCity, filters);
 
     return carwashesByFilters.filter((carwash) => {
       const searchableText = normalizedSearchValue(
@@ -44,7 +49,20 @@ export const CarWashesPage = () => {
 
       return searchableText.includes(searchTerm);
     });
-  }, [carwashes, filters, searchValue]);
+  }, [carwashes, filters, cityId, searchValue]);
+
+  // const filteredCarwashes = useMemo(() => {
+  //   const searchTerm = normalizedSearchValue(searchValue);
+  //   const carwashesByFilters = filterCarwashes(carwashes, filters);
+
+  //   return carwashesByFilters.filter((carwash) => {
+  //     const searchableText = normalizedSearchValue(
+  //       `${carwash.name} ${carwash.location.city} ${carwash.location.address}`,
+  //     );
+
+  //     return searchableText.includes(searchTerm);
+  //   });
+  // }, [carwashes, filters, searchValue]);
 
   const sortedCarwashes = useMemo(() => {
     return getSortingCarwashes(filteredCarwashes, sorting);

@@ -26,6 +26,7 @@ export type WashWay = "Ручная" | "Автоматическая" | "Сам�
 
 export type Carwash = {
   id: number;
+  cityId: number;
   ownerId: number;
   name: string;
   description: string;
@@ -46,6 +47,7 @@ export type Carwash = {
 
 export type CreateCarwashData = {
   id: number;
+  cityId: number;
   ownerId: number;
   name: string;
   description: string;
@@ -62,6 +64,7 @@ export type CreateCarwashData = {
 };
 
 export type UpdateCarwashData = {
+  cityId: number;
   name: string;
   description: string;
   price: number;
