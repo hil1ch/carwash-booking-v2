@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import type { City } from "../../entities/city";
-import { useSelectedCity } from "../../entities/city/model/selected-city.store";
+
+type CityDetection = {
+  cities: City[];
+  nearestCity: City | null;
+  status: "success" | "error";
+};
 
 const degreesToRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
@@ -23,65 +28,87 @@ const calculateDistanceInKm = (
   return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 };
 
-export const useNearestCity = (cities: City[] | undefined) => {
-  const cityId = useSelectedCity((state) => state.cityId);
-  const setCityId = useSelectedCity((state) => state.setCityId);
-  const [locationError, setLocationError] = useState(false);
+const findNearestCity = (
+  latitude: number,
+  longitude: number,
+  cities: City[],
+) =>
+  cities.reduce(
+    (nearest, city) => {
+      const distance = calculateDistanceInKm(
+        latitude,
+        longitude,
+        city.latitude,
+        city.longitude,
+      );
+
+      return distance < nearest.distance ? { city, distance } : nearest;
+    },
+    {
+      city: cities[0],
+      distance: calculateDistanceInKm(
+        latitude,
+        longitude,
+        cities[0].latitude,
+        cities[0].longitude,
+      ),
+    },
+  ).city;
+
+export const useNearestCity = (
+  cities: City[] | undefined,
+  enabled: boolean,
+) => {
+  const [detection, setDetection] = useState<CityDetection | null>(null);
 
   useEffect(() => {
-    if (!cities?.length || cityId !== null) {
+    if (!enabled || !cities?.length) {
       return;
     }
 
     let isActive = true;
-    const selectFallback = () => {
+    const handleError = () => {
       if (isActive) {
-        setLocationError(true);
-        setCityId(cities[0].id);
+        setDetection({ cities, nearestCity: null, status: "error" });
       }
     };
 
     if (!navigator.geolocation) {
-      selectFallback();
+      handleError();
       return () => {
         isActive = false;
       };
     }
 
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
+      ({ coords }) => {
         if (!isActive) return;
-        const { latitude, longitude } = pos.coords;
-        const nearestCity = cities.reduce((nearest, city) => {
-          const distance = calculateDistanceInKm(
-              latitude,
-              longitude,
-              city.latitude,
-              city.longitude,
-            );
-          return distance < nearest.distance ? { city, distance } : nearest;
-        }, {
-          city: cities[0],
-          distance: calculateDistanceInKm(
-            latitude,
-            longitude,
-            cities[0].latitude,
-            cities[0].longitude,
+        setDetection({
+          cities,
+          nearestCity: findNearestCity(
+            coords.latitude,
+            coords.longitude,
+            cities,
           ),
+          status: "success",
         });
-
-        setCityId(nearestCity.city.id);
       },
-      () => {
-        selectFallback();
-      },
+      handleError,
       { maximumAge: 600_000, timeout: 10_000 },
     );
 
     return () => {
       isActive = false;
     };
-  }, [cities, cityId, setCityId]);
+  }, [cities, enabled]);
 
-  return { locationError };
+  const currentDetection =
+    detection?.cities === cities ? detection : null;
+
+  return {
+    nearestCity: currentDetection?.nearestCity ?? null,
+    status: !enabled || !cities?.length
+      ? "idle"
+      : currentDetection?.status ?? "loading",
+  };
 };

@@ -1,42 +1,100 @@
-import { UISelect } from "../../../shared/ui/UISelect";
-import { useSelectedCity } from "../../../entities/city";
-import { useCitiesQuery } from "../../../entities/city";
+import { useState } from "react";
+import { useSelectedCity, useCitiesQuery } from "../../../entities/city";
 import { useNearestCity } from "../../../shared/lib/useNearestCity";
+import { CityPopover } from "./CityPopover";
+import { CityPopoverContent } from "./CityPopoverContent";
+import type { CityPopoverContentState } from "../model/types";
+
+const VIEW_MODES = {
+  LIST: "list",
+  CONFIRM: "confirm",
+} as const;
+
+type ViewMode = (typeof VIEW_MODES)[keyof typeof VIEW_MODES];
 
 export const SelectCity = () => {
   const citiesQuery = useCitiesQuery();
   const cityId = useSelectedCity((state) => state.cityId);
   const setCityId = useSelectedCity((state) => state.setCityId);
-  const { locationError } = useNearestCity(citiesQuery.data);
+  const selectedCity = citiesQuery.data?.find((city) => city.id === cityId);
+  const { nearestCity, status: locationStatus } = useNearestCity(
+    citiesQuery.data,
+    !selectedCity,
+  );
+  const [isManuallyOpen, setIsManuallyOpen] = useState(false);
+  const [mode, setMode] = useState<ViewMode>(VIEW_MODES.CONFIRM);
+
+  const isFirstVisit = Boolean(citiesQuery.data?.length && !selectedCity);
+  const isOpen = isManuallyOpen || isFirstVisit;
+
+  const handleSelectCity = (selectedId: number) => {
+    setCityId(selectedId);
+    setIsManuallyOpen(false);
+  };
+
+  const handleOpenChange = (open: boolean) => {
+    if (open) {
+      if (selectedCity) {
+        setMode(VIEW_MODES.LIST);
+      }
+      setIsManuallyOpen(true);
+      return;
+    }
+
+    setIsManuallyOpen(false);
+  };
+
+  const getContentState = (): CityPopoverContentState => {
+    if (citiesQuery.isError) {
+      return {
+        type: "cities-error",
+        message: citiesQuery.error.message,
+        isRetrying: citiesQuery.isFetching,
+        onRetry: () => void citiesQuery.refetch(),
+      };
+    }
+
+    if (citiesQuery.isPending) {
+      return { type: "cities-loading" };
+    }
+
+    const cities = citiesQuery.data;
+    if (!cities?.length) {
+      return { type: "cities-empty" };
+    }
+
+    if (mode === VIEW_MODES.CONFIRM && nearestCity) {
+      return {
+        type: "confirm-city",
+        city: nearestCity,
+        onConfirm: () => handleSelectCity(nearestCity.id),
+        onReject: () => setMode(VIEW_MODES.LIST),
+      };
+    }
+
+    if (locationStatus === "loading") {
+      return { type: "location-loading" };
+    }
+
+    return {
+      type: "select-city",
+      cities,
+      selectedCityId: selectedCity?.id ?? null,
+      locationError: locationStatus === "error",
+      onSelect: (city) => handleSelectCity(city.id),
+    };
+  };
+
+  const contentState = getContentState();
 
   return (
-    <div className="flex flex-col gap-1">
-      <label className="flex items-center gap-2 text-sm">
-        <UISelect
-          aria-label="Город"
-          className="min-w-50 text-left"
-          placeholder="Выберите город"
-          value={cityId ?? undefined}
-          loading={citiesQuery.isPending}
-          disabled={citiesQuery.isError || !citiesQuery.data?.length}
-          options={citiesQuery.data?.map((city) => ({
-            value: city.id,
-            label: city.name,
-          }))}
-          onChange={setCityId}
-          size="large"
-        />
-      </label>
-      {citiesQuery.isError && (
-        <span role="alert" className="text-xs text-red-600">
-          Не удалось загрузить города: {citiesQuery.error.message}
-        </span>
-      )}
-      {locationError && !citiesQuery.isError && (
-        <span className="text-xs text-gray-500">
-          Не удалось определить местоположение. Выберите город вручную.
-        </span>
-      )}
-    </div>
+    <CityPopover
+      open={isOpen}
+      mode={mode}
+      cityName={selectedCity?.name}
+      onOpenChange={handleOpenChange}
+    >
+      <CityPopoverContent state={contentState} />
+    </CityPopover>
   );
 };
