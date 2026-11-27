@@ -12,7 +12,7 @@ export const CityConfirm = ({
   onReject,
 }: CityConfirmProps) => (
   <div className="flex flex-col items-center gap-4 py-2 text-center">
-    <h2 className="text-xl font-bold">Подтвердите город</h2>
+    <h2 className="text-lg font-semibold">Подтвердите город</h2>
     <p className="text-gray-600">
       Ближайший к вам город: <strong className="text-gray-900">{city}</strong>
     </p>

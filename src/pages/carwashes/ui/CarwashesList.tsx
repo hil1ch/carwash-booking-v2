@@ -8,7 +8,7 @@ interface ICarwashesListProps {
 
 export const CarwashesList = ({ carwashes }: ICarwashesListProps) => {
   return (
-    <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
+    <ul className="scrollbar flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
       {carwashes?.map((carwash) => (
         <li key={carwash.id}>
           <CarWash

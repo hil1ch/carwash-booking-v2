@@ -52,3 +52,21 @@ p {
 .ant-checkbox-wrapper label {
   font-family: "Montserrat", sans-serif;
 }
+
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(1, 28, 41, 0.3) transparent;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(1, 28, 41, 0.3);
+  border-radius: 999px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(1, 28, 41, 0.5);
+}
