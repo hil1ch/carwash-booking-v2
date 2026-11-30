@@ -25,12 +25,12 @@ export type CarwashBreak = {
 export type WashWay = "Ручная" | "Автоматическая" | "Самообслуживание";
 
 export type Carwash = {
-  id: number;
-  cityId: number;
+  id?: number;
+  cityId?: number;
   ownerId: number;
   name: string;
-  description: string;
-  price: number;
+  description?: string;
+  price?: number;
   image: string[];
   washWays: WashWay[];
   isFavorite: boolean;
@@ -47,11 +47,11 @@ export type Carwash = {
 
 export type CreateCarwashData = {
   id: number;
-  cityId: number;
+  cityId?: number;
   ownerId: number;
   name: string;
-  description: string;
-  price: number;
+  description?: string;
+  price?: number;
   image: string[];
   washWays: WashWay[];
   location: CarwashLocation;

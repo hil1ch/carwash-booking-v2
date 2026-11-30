@@ -1,12 +1,14 @@
 import { create } from "zustand";
 import type { Carwash } from "./types";
+import { createCarwash, getCarwashes } from "../../../shared/api/generated";
+import type { CreateCarwashData } from "./types";
 
 export interface ICarwashStore {
   carwashes: Carwash[];
   isInitialized: boolean;
   //   getCarwashById: (id: number) => Carwash | undefined;
   //   getCarwashesByOwnerId: (ownerId: number) => Carwash | null;
-  //   createCarwash: (carwash: CreateCarwashData) => Promise<Carwash>;
+  createCarwash: (carwash: CreateCarwashData) => Promise<Carwash>;
   //   updateCarwash: (id: number, data: UpdateCarwashData) => Promise<Carwash>;
   setCarwashes: (carwashes: Carwash[]) => void;
   toggleFavorite: (id: number) => void;
@@ -23,8 +25,6 @@ export const useCarwashes = create<ICarwashStore>((set) => ({
   //   getCarwashesByOwnerId: (id) => {
   //     return get().carwashes.filter((carwash) => carwash.id === id);
   //   },
-
-  //   createCarwash: async () => {},
 
   //   updateCarwash: async () => {},
 
@@ -51,5 +51,15 @@ export const useCarwashes = create<ICarwashStore>((set) => ({
           : carwash,
       ),
     }));
+  },
+
+  createCarwash: async (data) => {
+    const newCarwash = await createCarwash(data);
+
+    set({
+      carwashes: await getCarwashes(),
+    });
+
+    return newCarwash;
   },
 }));

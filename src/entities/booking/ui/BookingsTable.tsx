@@ -5,6 +5,10 @@ import { UIButton } from "../../../shared/ui/UIButton";
 import { UITable } from "../../../shared/ui/UITable";
 import { UITag } from "../../../shared/ui/UITag";
 import type { Booking, BookingStatus } from "../model/types";
+import { formateDate } from "../../../shared/lib/formateDate";
+// import { UIPagination } from "../../../shared/ui/UIPagination";
+// import { PAGINATION_PAGE_SIZE } from "../../../shared/constants/paginationPageSize";
+// import { usePagination } from "../../../shared/lib/usePagination";
 
 type BookingsTableProps = {
   bookings: Booking[];
@@ -12,19 +16,14 @@ type BookingsTableProps = {
   pagination?: TableProps<Booking>["pagination"];
 };
 
-const formatBookingDate = (date: string) =>
-  new Date(date).toLocaleString("ru-RU", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
 export const BookingsTable = ({
   bookings,
   onStatusChange,
   // pagination = false,
 }: BookingsTableProps) => {
+  // const { currentPage, setCurrentPage, paginatedItems, resetPage } =
+  //   usePagination(sortedCarwashes, PAGINATION_PAGE_SIZE);
+
   const columns: TableColumnsType<Booking> = [
     {
       title: "Клиент",
@@ -53,7 +52,7 @@ export const BookingsTable = ({
       title: "Время",
       dataIndex: "date",
       key: "date",
-      render: (date: string) => formatBookingDate(date),
+      render: (date: string) => formateDate(date),
     },
     {
       title: "Статус",
@@ -106,13 +105,21 @@ export const BookingsTable = ({
   ];
 
   return (
-    <UITable<Booking>
-      className="mt-3"
-      columns={columns}
-      dataSource={bookings}
-      rowKey="id"
-      scroll={{ x: 680 }}
-      // pagination={pagination}
-    />
+    <>
+      <UITable<Booking>
+        className="mt-3"
+        columns={columns}
+        dataSource={bookings}
+        rowKey="id"
+        scroll={{ x: 680 }}
+        // pagination={pagination}
+      />
+      {/* <UIPagination
+        current={currentPage}
+        total={sortedCarwashes.length}
+        onChange={setCurrentPage}
+        pageSize={PAGINATION_PAGE_SIZE}
+      /> */}
+    </>
   );
 };

@@ -3,6 +3,7 @@ import { UIInput } from "../../../shared/ui/UIInput";
 import { UITextArea } from "../../../shared/ui/UITextArea";
 import { WorkingDaysField } from "./WorkingDaysField";
 import { WorkingHoursField } from "./WorkingHoursField";
+import { WashWaysField } from "./WashWaysField";
 
 export const MainInfoForm = () => {
   return (
@@ -10,7 +11,11 @@ export const MainInfoForm = () => {
       <Form.Item
         name="name"
         rules={[
-          { required: true, message: "Пожалуйста, введите название автомойки" },
+          {
+            required: true,
+            whitespace: true,
+            message: "Пожалуйста, введите название автомойки",
+          },
         ]}
         className="mb-0!"
         layout="vertical"
@@ -23,23 +28,28 @@ export const MainInfoForm = () => {
       <Form.Item
         label={<span className="text-base font-semibold">Адрес автомойки</span>}
         rules={[
-          { required: true, message: "Пожалуйста, введите адрес автомойки" },
+          {
+            required: true,
+            whitespace: true,
+            message: "Пожалуйста, введите адрес автомойки",
+          },
         ]}
         name="address"
         className="w-full mb-0!"
         layout="vertical"
       >
         <AutoComplete
-          //   value={address}
-          //   options={suggestions}
-          //   onSearch={handleAddressSearch}
-          //   onSelect={handleAddressSelect}
-          //   filterOption={false}
+          // value={address}
+          // options={suggestions}
+          // onSearch={handleAddressSearch}
+          // onSelect={handleAddressSelect}
+          // filterOption={false}
           className="w-full"
         >
           <UIInput placeholder="Начните вводить адрес..." className="w-full" />
         </AutoComplete>
       </Form.Item>
+      <WashWaysField />
       <WorkingDaysField />
       <WorkingHoursField />
       <Form.Item
@@ -55,9 +65,7 @@ export const MainInfoForm = () => {
         className="w-full"
         layout="vertical"
       >
-        <UITextArea
-          placeholder="Напишите особенности автомойки"
-        />
+        <UITextArea placeholder="Напишите особенности автомойки" />
       </Form.Item>
     </>
   );

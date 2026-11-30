@@ -7,6 +7,7 @@ import { MainInfoForm } from "./MainInfoForm";
 import { ContactsForm } from "./ContactsForm";
 import { PhotosForm } from "./PhotosForm";
 
+const START_STEP = 0;
 const LAST_STEP = 2;
 const STEP_FIELDS = [
   ["name", "address", "workingDays", "openingTime", "closingTime", "breaks"],
@@ -23,12 +24,12 @@ export const CreateCarwashModal = ({
   onClose: () => void;
   onSubmit?: FormProps["onFinish"];
 }) => {
-  const [current, setCurrent] = useState(2);
+  const [current, setCurrent] = useState(START_STEP);
   const [form] = Form.useForm();
 
   const handleClose = () => {
     form.resetFields();
-    setCurrent(0);
+    setCurrent(START_STEP);
     onClose();
   };
 

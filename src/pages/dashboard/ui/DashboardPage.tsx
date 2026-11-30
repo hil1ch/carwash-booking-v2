@@ -22,7 +22,7 @@ export const DashboardPage = () => {
   );
   const recentBookings = [...ownerBookings]
     .sort((first, second) => Date.parse(second.date) - Date.parse(first.date))
-    .slice(0, 5);
+    .slice(0, 6);
 
   const updateBookingStatus = (id: string, status: BookingStatus) => {
     setBookings((currentBookings) =>

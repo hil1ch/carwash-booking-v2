@@ -1,14 +1,13 @@
 import { Form } from "antd";
 import { UIInput } from "../../../shared/ui/UIInput";
+import { phoneRules, emailRules } from "../../sign-up/model/validation";
 
 export const ContactsForm = () => {
   return (
     <>
       <Form.Item
         name="phone"
-        rules={[
-          { required: true, message: "Пожалуйста, введите номер телефона" },
-        ]}
+        rules={phoneRules}
         className="mb-0!"
         layout="vertical"
         label={<span className="text-base font-semibold">Телефон</span>}
@@ -18,7 +17,7 @@ export const ContactsForm = () => {
       <Form.Item
         label={<span className="text-base font-semibold">Email</span>}
         name="email"
-        rules={[{ required: true, message: "Заполните вашу почту" }]}
+        rules={emailRules}
         className="[&_.ant-form-item-label]:pb-0!"
         layout="vertical"
       >
