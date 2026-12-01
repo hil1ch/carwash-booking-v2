@@ -4,7 +4,12 @@ import "./App.css";
 import { ConfigProvider } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+import {
+  GeoapifyContext,
+} from "@geoapify/react-geocoder-autocomplete";
+
 const queryClient = new QueryClient();
+const geoapifyApiKey = import.meta.env.VITE_GEOAPIFY_API_KEY;
 
 function App() {
   return (
@@ -16,7 +21,9 @@ function App() {
           },
         }}
       >
-        <RouterProvider router={routes} />
+        <GeoapifyContext apiKey={geoapifyApiKey}>
+          <RouterProvider router={routes} />
+        </GeoapifyContext>
       </ConfigProvider>
     </QueryClientProvider>
   );

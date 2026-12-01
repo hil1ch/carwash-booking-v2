@@ -10,7 +10,17 @@ import { PhotosForm } from "./PhotosForm";
 const START_STEP = 0;
 const LAST_STEP = 2;
 const STEP_FIELDS = [
-  ["name", "address", "workingDays", "openingTime", "closingTime", "breaks"],
+  [
+    "name",
+    "cityId",
+    "address",
+    "washWays",
+    "washingBayCount",
+    "workingDays",
+    "openingTime",
+    "closingTime",
+    "breaks",
+  ],
   ["phone", "email"],
   [],
 ];

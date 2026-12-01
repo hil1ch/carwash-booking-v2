@@ -1,0 +1,55 @@
+import { GeoapifyGeocoderAutocomplete } from "@geoapify/react-geocoder-autocomplete";
+import type { FormInstance } from "antd";
+import type { CityDto } from "../../../shared/api/generated";
+
+interface IAddressAutocomplete {
+  selectedCity: CityDto;
+  address: string;
+  form: FormInstance;
+}
+
+export const AddressAutocompleteField = ({
+  selectedCity,
+  address,
+  form,
+}: IAddressAutocomplete) => {
+  return (
+    <div className="address-geocoder">
+      <GeoapifyGeocoderAutocomplete
+        value={address}
+        lang="ru"
+        placeholder="Начните вводить адрес..."
+        filterByCountryCode={["ru"]}
+        biasByProximity={{
+          lat: selectedCity.latitude,
+          lon: selectedCity.longitude,
+        }}
+        preprocessHook={(query) => `${query}, ${selectedCity.name}`}
+        onUserInput={(input) => {
+          form.setFieldsValue({
+            address: input,
+            latitude: undefined,
+            longitude: undefined,
+          });
+        }}
+        placeSelect={(feature) => {
+          const properties = feature?.properties;
+
+          if (
+            typeof properties?.formatted !== "string" ||
+            typeof properties?.lat !== "number" ||
+            typeof properties?.lon !== "number"
+          ) {
+            return;
+          }
+
+          form.setFieldsValue({
+            address: properties.formatted,
+            latitude: properties.lat,
+            longitude: properties.lon,
+          });
+        }}
+      />
+    </div>
+  );
+};

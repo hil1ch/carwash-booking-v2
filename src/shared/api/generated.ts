@@ -60,7 +60,7 @@ export type CarwashReview = {
 };
 
 export type ICarwashDto = {
-  id: number;
+  id?: number;
   cityId?: number;
   ownerId: number;
   name: string;
@@ -70,13 +70,14 @@ export type ICarwashDto = {
   washWays: WashWay[];
   isFavorite: boolean;
   services: Service[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
   reviews: CarwashReview[];
 };
 
@@ -89,13 +90,14 @@ export type ICreateCarwashDto = {
   price?: number;
   image: string[];
   washWays: WashWay[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
 };
 
 export type IUpdateCarwashDto = {
@@ -105,13 +107,14 @@ export type IUpdateCarwashDto = {
   price?: number;
   image: string[];
   washWays: WashWay[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
 };
 
 export const getCarwashes = (signal?: AbortSignal): Promise<ICarwashDto[]> =>

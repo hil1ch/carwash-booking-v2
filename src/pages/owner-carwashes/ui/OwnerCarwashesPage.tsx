@@ -8,6 +8,7 @@ import { ServicesTable } from "./ServicesTable";
 import { useState } from "react";
 import { CreateCarwashModal } from "../../../features/create-carwash";
 import { CreateServiceModal } from "../../../features/service";
+// import type { ICreateCarwashDto } from "../../../shared/api/generated";
 
 export const OwnerCarwashesPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,6 +21,11 @@ export const OwnerCarwashesPage = () => {
   const handleServiceModalOpen = () => {
     setIsServiceModalOpen((prev) => !prev);
   };
+
+  // const payload: ICreateCarwashDto = {
+  //   cityId: 1,
+  //   ownerId: Number(session.ownerId),
+  // }
 
   return (
     <>
@@ -62,7 +68,12 @@ export const OwnerCarwashesPage = () => {
       </div>
       <Divider />
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold">Услуги</h3>
+        <div className="flex flex-col gap-5">
+          <h3 className="text-base font-semibold">Услуги</h3>
+          <span className="text-gray-500 font-normal text-sm">
+            Услуги выбранной автомойки - ее название
+          </span>
+        </div>
         <UIButton
           type="default"
           iconStart={<Plus size={20} />}

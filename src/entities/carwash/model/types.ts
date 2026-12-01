@@ -35,18 +35,19 @@ export type Carwash = {
   washWays: WashWay[];
   isFavorite: boolean;
   services: Service[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
   reviews: CarwashReview[];
 };
 
 export type CreateCarwashData = {
-  id: number;
+  id?: number;
   cityId?: number;
   ownerId: number;
   name: string;
@@ -54,13 +55,14 @@ export type CreateCarwashData = {
   price?: number;
   image: string[];
   washWays: WashWay[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
 };
 
 export type UpdateCarwashData = {
@@ -70,11 +72,12 @@ export type UpdateCarwashData = {
   price: number;
   image: string[];
   washWays: WashWay[];
+  washingBayCount: number;
   location: CarwashLocation;
   phone: string;
   email: string;
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks: CarwashBreak[];
+  breaks?: CarwashBreak[];
 };
