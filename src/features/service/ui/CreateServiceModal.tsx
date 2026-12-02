@@ -9,12 +9,17 @@ import { UITextArea } from "../../../shared/ui/UITextArea";
 
 export const CreateServiceModal = ({
   isServiceModalOpen,
+  onClose,
 }: {
   isServiceModalOpen: boolean;
+  onClose: () => void;
 }) => {
   return (
     <UIModal
       isModalOpen={isServiceModalOpen}
+      setIsModalOpen={(open) => {
+        if (!open) onClose();
+      }}
       title="Добавить услугу"
       okButtonClassName="w-full"
       okText="Добавить услугу"

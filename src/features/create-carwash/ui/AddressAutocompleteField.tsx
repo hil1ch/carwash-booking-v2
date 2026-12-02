@@ -1,23 +1,33 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GeoapifyGeocoderAutocomplete } from "@geoapify/react-geocoder-autocomplete";
 import type { FormInstance } from "antd";
 import type { CityDto } from "../../../shared/api/generated";
 
 interface IAddressAutocomplete {
+  id?: string;
   selectedCity: CityDto;
   address: string;
   form: FormInstance;
 }
 
 export const AddressAutocompleteField = ({
+  id,
   selectedCity,
   address,
   form,
 }: IAddressAutocomplete) => {
   const [inputValue, setInputValue] = useState(address);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const input = containerRef.current?.querySelector("input");
+    if (input && id) {
+      input.id = id;
+    }
+  }, [id]);
 
   return (
-    <div className="address-geocoder">
+    <div ref={containerRef} className="address-geocoder">
       <GeoapifyGeocoderAutocomplete
         value={inputValue}
         lang="ru"

@@ -63,7 +63,11 @@ export const MainInfoForm = () => {
         />
       </Form.Item>
       <Form.Item
-        label={<span className="text-base font-semibold">Адрес автомойки</span>}
+        label={
+          <span className="text-base font-semibold">
+            Адрес автомойки
+          </span>
+        }
         rules={[
           {
             required: true,

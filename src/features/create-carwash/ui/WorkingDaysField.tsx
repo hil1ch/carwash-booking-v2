@@ -17,9 +17,17 @@ export const WorkingDaysField = () => (
     rules={[{ required: true, message: "Выберите дни работы автомойки" }]}
     className="mb-0!"
     layout="vertical"
-    label={<span className="text-base font-semibold">Дни работы</span>}
+    htmlFor={undefined}
+    label={
+      <span id="working-days-label" className="text-base font-semibold">
+        Дни работы
+      </span>
+    }
   >
-    <UICheckboxGroup className="flex flex-wrap gap-2 w-full">
+    <UICheckboxGroup
+      aria-labelledby="working-days-label"
+      className="flex flex-wrap gap-2 w-full"
+    >
       {WORKING_DAYS.map(({ label, value }) => (
         <Checkbox
           key={value}

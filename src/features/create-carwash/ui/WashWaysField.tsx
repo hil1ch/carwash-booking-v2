@@ -9,9 +9,17 @@ export const WashWaysField = () => {
       rules={[{ required: true, message: "Выберите способы мойки" }]}
       className="mb-0!"
       layout="vertical"
-      label={<span className="text-base font-semibold">Способы мойки</span>}
+      htmlFor={undefined}
+      label={
+        <span id="wash-ways-label" className="text-base font-semibold">
+          Способы мойки
+        </span>
+      }
     >
-      <UICheckboxGroup className="flex flex-wrap gap-2 w-full">
+      <UICheckboxGroup
+        aria-labelledby="wash-ways-label"
+        className="flex flex-wrap gap-2 w-full"
+      >
         {WASH_WAYS_OPTIONS.map(({ label, value }) => (
           <Checkbox
             key={value}

@@ -5,27 +5,24 @@ import { SELECT_OPTIONS } from "../model/options";
 import { MapPinIcon, Pencil, Plus } from "lucide-react";
 import carwashImg from "../assets/carwash-example.webp";
 import { ServicesTable } from "./ServicesTable";
-import { useState } from "react";
 import { CreateCarwashModal } from "../../../features/create-carwash";
+import { useCreateCarwashForm } from "../../../features/create-carwash/model/useCreateCarwashForm";
 import { CreateServiceModal } from "../../../features/service";
+import { useDisclosure } from "../../../shared/lib/useDisclosure";
 // import type { ICreateCarwashDto } from "../../../shared/api/generated";
 
 export const OwnerCarwashesPage = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
+  const serviceModal = useDisclosure();
 
-  const handleModalOpen = () => {
-    setIsModalOpen((prev) => !prev);
-  };
-
-  const handleServiceModalOpen = () => {
-    setIsServiceModalOpen((prev) => !prev);
-  };
-
-  // const payload: ICreateCarwashDto = {
-  //   cityId: 1,
-  //   ownerId: Number(session.ownerId),
-  // }
+  const {
+    current,
+    closeModal,
+    handleAction,
+    goBack,
+    form,
+    isModalOpen,
+    openModal,
+  } = useCreateCarwashForm();
 
   return (
     <>
@@ -41,7 +38,7 @@ export const OwnerCarwashesPage = () => {
           className="w-55 text-left"
           defaultValue={SELECT_OPTIONS[0].options[0]}
         />
-        <UIButton iconStart={<Plus size={20} />} onClick={handleModalOpen}>
+        <UIButton iconStart={<Plus size={20} />} onClick={openModal}>
           Добавить автомойку
         </UIButton>
       </div>
@@ -77,7 +74,7 @@ export const OwnerCarwashesPage = () => {
         <UIButton
           type="default"
           iconStart={<Plus size={20} />}
-          onClick={handleServiceModalOpen}
+          onClick={serviceModal.open}
         >
           Добавить услугу
         </UIButton>
@@ -87,12 +84,19 @@ export const OwnerCarwashesPage = () => {
       {isModalOpen && (
         <CreateCarwashModal
           isModalOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
+          current={current}
+          closeModal={closeModal}
+          handleAction={handleAction}
+          goBack={goBack}
+          form={form}
         />
       )}
 
-      {isServiceModalOpen && (
-        <CreateServiceModal isServiceModalOpen={isServiceModalOpen} />
+      {serviceModal.isOpen && (
+        <CreateServiceModal
+          isServiceModalOpen={serviceModal.isOpen}
+          onClose={serviceModal.close}
+        />
       )}
     </>
   );
