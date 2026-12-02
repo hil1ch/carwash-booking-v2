@@ -1,17 +1,18 @@
 import { Heart, Star, MapPinHouse } from "lucide-react";
 import { UIButton } from "../../../shared/ui/UIButton";
 import { useCarwashes } from "../model/carwashes.store";
+import type { CarwashId } from "../model/types";
 // import { UITag } from "../../../shared/ui/UITag";
 
 interface ICarwashItemProps {
-  id: number;
+  id: CarwashId;
   name: string;
   // tag?: "Предстоящая" | "Прошедшая";
   image: string[];
   countReviews: string;
   score: number;
   address: string;
-  price: number;
+  price?: number;
   isFavorite: boolean;
   href?: string;
 }
