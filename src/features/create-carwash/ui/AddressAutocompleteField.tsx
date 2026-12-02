@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { GeoapifyGeocoderAutocomplete } from "@geoapify/react-geocoder-autocomplete";
 import type { FormInstance } from "antd";
 import type { CityDto } from "../../../shared/api/generated";
@@ -13,10 +14,12 @@ export const AddressAutocompleteField = ({
   address,
   form,
 }: IAddressAutocomplete) => {
+  const [inputValue, setInputValue] = useState(address);
+
   return (
     <div className="address-geocoder">
       <GeoapifyGeocoderAutocomplete
-        value={address}
+        value={inputValue}
         lang="ru"
         placeholder="Начните вводить адрес..."
         filterByCountryCode={["ru"]}
@@ -43,6 +46,7 @@ export const AddressAutocompleteField = ({
             return;
           }
 
+          setInputValue(properties.formatted);
           form.setFieldsValue({
             address: properties.formatted,
             latitude: properties.lat,

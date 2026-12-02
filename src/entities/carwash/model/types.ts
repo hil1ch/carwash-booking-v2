@@ -24,8 +24,10 @@ export type CarwashBreak = {
 
 export type WashWay = "Ручная" | "Автоматическая" | "Самообслуживание";
 
+export type CarwashId = number | string;
+
 export type Carwash = {
-  id?: number;
+  id: CarwashId;
   cityId?: number;
   ownerId: number;
   name: string;

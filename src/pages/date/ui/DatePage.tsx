@@ -20,7 +20,7 @@ export const DatePage = () => {
 
   const { carwashId: carwashIdParam, serviceId: serviceIdParam } = useParams();
   const { pathname } = useLocation();
-  const carwashId = parsePositiveId(carwashIdParam);
+  const carwashId = carwashIdParam || undefined;
   const serviceId = parsePositiveId(serviceIdParam);
   const carwashQuery = useCarwashQuery(carwashId);
   const carwashItem = carwashQuery.data;

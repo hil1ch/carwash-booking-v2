@@ -14,7 +14,7 @@ import { useParams } from "react-router";
 
 export const PaymentPage = () => {
   const { carwashId: carwashIdParam, serviceId: serviceIdParam } = useParams();
-  const carwashId = parsePositiveId(carwashIdParam);
+  const carwashId = carwashIdParam || undefined;
   const serviceId = parsePositiveId(serviceIdParam);
   const carwashQuery = useCarwashQuery(carwashId);
   const carwashItem = carwashQuery.data;

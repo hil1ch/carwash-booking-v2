@@ -1,9 +1,6 @@
 import { Form, Upload, message } from "antd";
 import type { FormItemProps, UploadProps } from "antd";
 import { Plus } from "lucide-react";
-import { apiRequest } from "../../../shared/api";
-
-type UploadResponse = { url: string };
 
 const normalizeFileList: NonNullable<FormItemProps["getValueFromEvent"]> = (
   event: Parameters<NonNullable<UploadProps["onChange"]>>[0],
@@ -28,18 +25,6 @@ export const PhotosForm = () => {
     }
 
     return false;
-  };
-
-  const uploadPhoto = async (file: File): Promise<string> => {
-    const body = new FormData();
-    body.append("file", file);
-
-    const result = await apiRequest<UploadResponse>("/uploads", {
-      method: "POST",
-      body,
-    });
-
-    return result.url;
   };
 
   return (

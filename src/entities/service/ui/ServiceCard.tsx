@@ -2,9 +2,10 @@ import { UIButton } from "../../../shared/ui/UIButton";
 import { ROUTER_PATHS } from "../../../shared/constants";
 import { UITag } from "../../../shared/ui/UITag";
 import type { Service } from "../model/types";
+import type { CarwashId } from "../../carwash/model/types";
 
 type ServiceCardProps = {
-  carwashId: number;
+  carwashId: CarwashId;
   service: Service;
 };
 

@@ -15,7 +15,9 @@ export const MainInfoForm = () => {
   const form = Form.useFormInstance();
   const cityId = Form.useWatch("cityId");
   const address = Form.useWatch("address", form) ?? "";
-  const selectedCity = citiesQuery.data?.find((city) => city.id === cityId);
+  const selectedCity = citiesQuery.data?.find(
+    (city) => String(city.id) === String(cityId),
+  );
 
   return (
     <>
@@ -52,19 +54,12 @@ export const MainInfoForm = () => {
         <UISelect
           loading={citiesQuery.isPending}
           options={citiesQuery.data?.map((city) => ({
-            value: city.id,
+            value: String(city.id),
             label: city.name,
           }))}
           placeholder="Начните вводить название города..."
           size="large"
           showSearch={{ optionFilterProp: "label" }}
-          onChange={() => {
-            form.setFieldsValue({
-              address: undefined,
-              latitude: undefined,
-              longitude: undefined,
-            });
-          }}
         />
       </Form.Item>
       <Form.Item
@@ -107,6 +102,7 @@ export const MainInfoForm = () => {
         </AutoComplete> */}
         {selectedCity ? (
           <AddressAutocompleteField
+            key={selectedCity.id}
             selectedCity={selectedCity}
             address={address}
             form={form}

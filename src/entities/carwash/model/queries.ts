@@ -6,12 +6,13 @@ import {
   getCarwashById,
 } from "../../../shared/api/generated";
 import { useCarwashes } from "./carwashes.store";
+import type { CarwashId } from "./types";
 
 export const carwashQueryKeys = {
   all: ["carwashes"] as const,
   byCity: (cityId: number | null) =>
     [...carwashQueryKeys.all, "city", cityId] as const,
-  detail: (id: number | undefined) =>
+  detail: (id: CarwashId | undefined) =>
     [...carwashQueryKeys.all, "detail", id] as const,
 };
 
@@ -54,7 +55,7 @@ export const useCarwashesByCityQuery = (cityId: number | null) => {
   return query;
 };
 
-export const useCarwashQuery = (id: number | undefined) =>
+export const useCarwashQuery = (id: CarwashId | undefined) =>
   useQuery({
     queryKey: carwashQueryKeys.detail(id),
     queryFn: ({ signal }) => {

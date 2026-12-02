@@ -13,7 +13,6 @@ import { CarwashCarousel } from "./CarwashCarousel";
 import { UIPagination } from "../../../shared/ui/UIPagination";
 import { usePagination } from "../../../shared/lib/usePagination";
 import { PAGINATION_PAGE_SIZE } from "../../../shared/constants/paginationPageSize";
-import { parsePositiveId } from "../../../shared/lib/parsePositiveId";
 import { UIBreadcrumb } from "../../../shared/ui/UIBreadcrumb";
 import { createPagesBreadcrumb } from "../../../shared/lib/createPagesBreadcrumb";
 
@@ -23,7 +22,7 @@ export const CarwashPage = () => {
 
   const { carwashId: carwashIdParam } = useParams();
   const { pathname } = useLocation();
-  const carwashId = parsePositiveId(carwashIdParam);
+  const carwashId = carwashIdParam || undefined;
   const carwashQuery = useCarwashQuery(carwashId);
   const carwashItem = carwashQuery.data;
 

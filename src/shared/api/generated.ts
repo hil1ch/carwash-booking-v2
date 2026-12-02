@@ -59,8 +59,10 @@ export type CarwashReview = {
   tags?: string[];
 };
 
+export type CarwashId = number | string;
+
 export type ICarwashDto = {
-  id?: number;
+  id: CarwashId;
   cityId?: number;
   ownerId: number;
   name: string;
@@ -82,14 +84,16 @@ export type ICarwashDto = {
 };
 
 export type ICreateCarwashDto = {
-  id?: number;
-  cityId?: number;
+  cityId: number;
   ownerId: number;
   name: string;
   description?: string;
   price?: number;
   image: string[];
   washWays: WashWay[];
+  isFavorite: boolean;
+  services: Service[];
+  reviews: CarwashReview[];
   washingBayCount: number;
   location: CarwashLocation;
   phone: string;
@@ -97,8 +101,10 @@ export type ICreateCarwashDto = {
   workingDays: WorkingDay[];
   openingTime: string;
   closingTime: string;
-  breaks?: CarwashBreak[];
+  breaks: CarwashBreak[];
 };
+
+export type ICreatedCarwashDto = ICarwashDto;
 
 export type IUpdateCarwashDto = {
   cityId: number;
@@ -136,15 +142,15 @@ export const getCarwashesByOwnerId = (
   apiRequest<ICarwashDto[]>(`/carwashes?ownerId=${ownerId}`, { signal });
 
 export const getCarwashById = (
-  id: number,
+  id: CarwashId,
   signal?: AbortSignal,
 ): Promise<ICarwashDto> =>
-  apiRequest<ICarwashDto>(`/carwashes/${id}`, { signal });
+  apiRequest<ICarwashDto>(`/carwashes/${encodeURIComponent(id)}`, { signal });
 
 export const createCarwash = (
   createCarwashDto: ICreateCarwashDto,
-): Promise<ICarwashDto> =>
-  apiRequest<ICarwashDto>("/carwashes", {
+): Promise<ICreatedCarwashDto> =>
+  apiRequest<ICreatedCarwashDto>("/carwashes", {
     method: "POST",
     body: JSON.stringify(createCarwashDto),
   });
