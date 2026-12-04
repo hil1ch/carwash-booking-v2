@@ -7,7 +7,7 @@ export type ServiceCategory =
   | "engine";
 
 export type Service = {
-  id?: number;
+  id?: string;
   name: string;
   category?: ServiceCategory;
   description: string;

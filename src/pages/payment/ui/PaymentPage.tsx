@@ -21,7 +21,9 @@ export const PaymentPage = () => {
   const serviceItem =
     serviceId === undefined
       ? undefined
-      : carwashItem?.services.find((service) => service.id === serviceId);
+      : carwashItem?.services.find(
+          (service) => String(service.id) === String(serviceId),
+        );
 
   return (
     <div className="max-w-6xl w-full mx-auto">

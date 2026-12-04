@@ -19,7 +19,7 @@ export type CityPopoverContentState =
   | {
       type: "select-city";
       cities: City[];
-      selectedCityId: number | null;
+      selectedCityId: string | null;
       locationError: boolean;
       onSelect: (city: City) => void;
     };

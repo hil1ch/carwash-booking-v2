@@ -1,7 +1,6 @@
 import { Divider } from "antd";
 import { UIButton } from "../../../shared/ui/UIButton";
 import { UISelect } from "../../../shared/ui/UISelect";
-import { SELECT_OPTIONS } from "../model/options";
 import { MapPinIcon, Pencil, Plus } from "lucide-react";
 import carwashImg from "../assets/carwash-example.webp";
 import { ServicesTable } from "./ServicesTable";
@@ -9,10 +8,14 @@ import { CreateCarwashModal } from "../../../features/create-carwash";
 import { useCreateCarwashForm } from "../../../features/create-carwash/model/useCreateCarwashForm";
 import { CreateServiceModal } from "../../../features/service";
 import { useDisclosure } from "../../../shared/lib/useDisclosure";
+import { useCurrentSession } from "../../../entities/session";
+import { useCarwashesQuery } from "../../../entities/carwash/model/queries";
+import { useState } from "react";
 // import type { ICreateCarwashDto } from "../../../shared/api/generated";
 
 export const OwnerCarwashesPage = () => {
   const serviceModal = useDisclosure();
+  const [selectedCarwashId, setSelectedCarwashId] = useState<string | number>();
 
   const {
     current,
@@ -24,6 +27,24 @@ export const OwnerCarwashesPage = () => {
     openModal,
   } = useCreateCarwashForm();
 
+  const { data: carwashes = [] } = useCarwashesQuery();
+  const { data: session } = useCurrentSession();
+  const ownerId = session?.ownerId;
+
+  const filteredCarwashes = carwashes.filter(
+    (carwash) => carwash.ownerId === ownerId,
+  );
+
+  const carwashesByOwner = filteredCarwashes.map((carwash) => ({
+    label: carwash.name,
+    value: carwash.id,
+  }));
+
+  const activeCarwashId = selectedCarwashId ?? filteredCarwashes[0]?.id;
+  const selectedCarwash = filteredCarwashes.find(
+    (carwash) => carwash.id === activeCarwashId,
+  );
+
   return (
     <>
       <h1 className="text-xl font-semibold mb-5">Мои автомойки</h1>
@@ -34,9 +55,10 @@ export const OwnerCarwashesPage = () => {
         {/* <Sort placeholder="Выбор автомойки" /> Вернуть после добавления реальных данных */}
         <UISelect
           size="large"
-          options={SELECT_OPTIONS}
+          options={carwashesByOwner}
           className="w-55 text-left"
-          defaultValue={SELECT_OPTIONS[0].options[0]}
+          value={selectedCarwashId ?? carwashesByOwner[0]?.value}
+          onChange={setSelectedCarwashId}
         />
         <UIButton iconStart={<Plus size={20} />} onClick={openModal}>
           Добавить автомойку
@@ -45,14 +67,16 @@ export const OwnerCarwashesPage = () => {
       <div className="flex items-stretch gap-3">
         <img
           alt="Изображение автомойки"
-          src={carwashImg}
+          src={selectedCarwash?.image[0] ?? carwashImg}
           className="max-w-32 h-auto rounded-lg"
         />
         <div className="flex flex-col gap-1">
-          <span className="font-semibold text-base">AquaCar</span>
+          <span className="font-semibold text-base">
+            {selectedCarwash?.name}
+          </span>
           <div className="flex items-center gap-2 text-gray-500">
             <MapPinIcon size={14} />
-            <span className="text-sm">г. Екатеринбург, ул. Малышева 36</span>
+            <span className="text-sm">{selectedCarwash?.location.address}</span>
           </div>
           <UIButton
             type="link"
@@ -65,12 +89,7 @@ export const OwnerCarwashesPage = () => {
       </div>
       <Divider />
       <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-5">
-          <h3 className="text-base font-semibold">Услуги</h3>
-          <span className="text-gray-500 font-normal text-sm">
-            Услуги выбранной автомойки - ее название
-          </span>
-        </div>
+        <h3 className="text-base font-semibold">Услуги</h3>
         <UIButton
           type="default"
           iconStart={<Plus size={20} />}

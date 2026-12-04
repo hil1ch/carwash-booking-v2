@@ -2,8 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 type SelectedCityState = {
-  cityId: number | null;
-  setCityId: (cityId: number) => void;
+  cityId: string | null;
+  setCityId: (cityId: string) => void;
 };
 
 export const useSelectedCity = create<SelectedCityState>()(

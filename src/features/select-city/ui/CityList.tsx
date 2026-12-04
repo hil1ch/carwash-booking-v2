@@ -4,7 +4,7 @@ import type { City } from "../../../entities/city";
 
 type CityListProps = {
   cities: City[];
-  selectedCityId: number | null;
+  selectedCityId: string | null;
   onSelect: (city: City) => void;
 };
 

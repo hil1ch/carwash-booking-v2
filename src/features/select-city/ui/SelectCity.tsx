@@ -27,7 +27,7 @@ export const SelectCity = () => {
   const isFirstVisit = Boolean(citiesQuery.data?.length && !selectedCity);
   const isOpen = isManuallyOpen || isFirstVisit;
 
-  const handleSelectCity = (selectedId: number) => {
+  const handleSelectCity = (selectedId: string) => {
     setCityId(selectedId);
     setIsManuallyOpen(false);
   };

@@ -28,8 +28,8 @@ export type CarwashId = number | string;
 
 export type Carwash = {
   id: CarwashId;
-  cityId?: number;
-  ownerId: number;
+  cityId?: string;
+  ownerId: string;
   name: string;
   description?: string;
   price?: number;
@@ -49,9 +49,9 @@ export type Carwash = {
 };
 
 export type CreateCarwashData = {
-  id?: number;
-  cityId?: number;
-  ownerId: number;
+  id?: string;
+  cityId?: string;
+  ownerId: string;
   name: string;
   description?: string;
   price?: number;
@@ -68,7 +68,7 @@ export type CreateCarwashData = {
 };
 
 export type UpdateCarwashData = {
-  cityId: number;
+  cityId: string;
   name: string;
   description: string;
   price: number;

@@ -27,7 +27,9 @@ export const DatePage = () => {
   const serviceItem =
     serviceId === undefined
       ? undefined
-      : carwashItem?.services.find((service) => service.id === serviceId);
+      : carwashItem?.services.find(
+          (service) => String(service.id) === String(serviceId),
+        );
   const paymentHref =
     carwashId !== undefined && serviceId !== undefined
       ? `${ROUTER_PATHS.CARWASHES}/${carwashId}/${serviceId}/${ROUTER_PATHS.PAYMENT}`

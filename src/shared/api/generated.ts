@@ -18,7 +18,7 @@ export type ServiceCategory =
   | "engine";
 
 export type Service = {
-  id: number;
+  id: string;
   name: string;
   category: ServiceCategory;
   description: string;
@@ -35,7 +35,7 @@ export type CarwashLocation = {
 };
 
 export type CityDto = {
-  id: number;
+  id: string;
   name: string;
   latitude: number;
   longitude: number;
@@ -63,8 +63,8 @@ export type CarwashId = number | string;
 
 export type ICarwashDto = {
   id: CarwashId;
-  cityId?: number;
-  ownerId: number;
+  cityId?: string;
+  ownerId: string;
   name: string;
   description?: string;
   price?: number;
@@ -84,8 +84,8 @@ export type ICarwashDto = {
 };
 
 export type ICreateCarwashDto = {
-  cityId: number;
-  ownerId: number;
+  cityId: string;
+  ownerId: string;
   name: string;
   description?: string;
   price?: number;
@@ -107,7 +107,7 @@ export type ICreateCarwashDto = {
 export type ICreatedCarwashDto = ICarwashDto;
 
 export type IUpdateCarwashDto = {
-  cityId: number;
+  cityId: string;
   name: string;
   description: string;
   price?: number;
@@ -130,13 +130,13 @@ export const getCities = (signal?: AbortSignal): Promise<CityDto[]> =>
   apiRequest<CityDto[]>("/cities", { signal });
 
 export const getCarwashesByCityId = (
-  cityId: number,
+  cityId: string,
   signal?: AbortSignal,
 ): Promise<ICarwashDto[]> =>
   apiRequest<ICarwashDto[]>(`/carwashes?cityId=${cityId}`, { signal });
 
 export const getCarwashesByOwnerId = (
-  ownerId: number,
+  ownerId: string,
   signal?: AbortSignal,
 ): Promise<ICarwashDto[]> =>
   apiRequest<ICarwashDto[]>(`/carwashes?ownerId=${ownerId}`, { signal });

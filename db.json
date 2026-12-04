@@ -1,21 +1,21 @@
 {
   "owners": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Александр Морозов",
       "companyName": "Аква Парк",
       "phone": "+7 343 200-10-01",
       "email": "owner1@example.com"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Екатерина Волкова",
       "companyName": "Чистый Город",
       "phone": "+7 343 200-10-02",
       "email": "owner2@example.com"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Дмитрий Соколов",
       "companyName": "Блеск Авто",
       "phone": "+7 343 200-10-03",
@@ -24,31 +24,31 @@
   ],
   "cities": [
     {
-      "id": 1,
+      "id": "1",
       "name": "Екатеринбург",
       "latitude": 56.8389,
       "longitude": 60.6057
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Москва",
       "latitude": 55.7558,
       "longitude": 37.6173
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Санкт-Петербург",
       "latitude": 59.9343,
       "longitude": 30.3351
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Новосибирск",
       "latitude": 55.0084,
       "longitude": 82.9357
     },
     {
-      "id": 5,
+      "id": "5",
       "name": "Казань",
       "latitude": 55.7961,
       "longitude": 49.1064
@@ -56,9 +56,9 @@
   ],
   "carwashes": [
     {
-      "id": 1,
-      "cityId": 1,
-      "ownerId": 1,
+      "id": "1",
+      "cityId": "1",
+      "ownerId": "1",
       "name": "Аква Парк на Малышева",
       "description": "Ручная мойка с бережной сушкой и зоной ожидания для клиентов.",
       "price": 600,
@@ -90,7 +90,7 @@
       "breaks": [],
       "services": [
         {
-          "id": 1,
+          "id": "1",
           "name": "Экспресс-мойка",
           "category": "body",
           "description": "Мойка кузова и сушка",
@@ -99,7 +99,7 @@
           "isActive": true
         },
         {
-          "id": 2,
+          "id": "2",
           "name": "Комплексная мойка",
           "category": "complex",
           "description": "Кузов, коврики и уборка салона",
@@ -108,7 +108,7 @@
           "isActive": true
         },
         {
-          "id": 3,
+          "id": "3",
           "name": "Мойка двигателя",
           "category": "engine",
           "description": "Бережная очистка подкапотного пространства",
@@ -139,9 +139,9 @@
       ]
     },
     {
-      "id": 2,
-      "cityId": 1,
-      "ownerId": 1,
+      "id": "2",
+      "cityId": "1",
+      "ownerId": "1",
       "name": "Аква Парк на Восточной",
       "description": "Автомойка с отдельными постами для комплексного ухода за автомобилем.",
       "price": 700,
@@ -173,7 +173,7 @@
       "breaks": [{ "start": "14:00", "end": "14:30" }],
       "services": [
         {
-          "id": 4,
+          "id": "4",
           "name": "Мойка кузова",
           "category": "body",
           "description": "Предварительная обработка и ручная мойка",
@@ -182,7 +182,7 @@
           "isActive": true
         },
         {
-          "id": 5,
+          "id": "5",
           "name": "Кузов и салон",
           "category": "complex",
           "description": "Мойка кузова и уборка салона пылесосом",
@@ -191,7 +191,7 @@
           "isActive": true
         },
         {
-          "id": 6,
+          "id": "6",
           "name": "Защитный воск",
           "category": "protection",
           "description": "Нанесение воска после мойки",
@@ -213,9 +213,9 @@
       ]
     },
     {
-      "id": 3,
-      "cityId": 1,
-      "ownerId": 2,
+      "id": "3",
+      "cityId": "1",
+      "ownerId": "2",
       "name": "Чистый Город на Луначарского",
       "description": "Круглосуточные посты и предварительная запись на детейлинг-услуги.",
       "price": 500,
@@ -247,7 +247,7 @@
       "breaks": [],
       "services": [
         {
-          "id": 7,
+          "id": "7",
           "name": "Быстрая мойка",
           "category": "body",
           "description": "Наружная мойка кузова",
@@ -256,7 +256,7 @@
           "isActive": true
         },
         {
-          "id": 8,
+          "id": "8",
           "name": "Химчистка салона",
           "category": "salon",
           "description": "Глубокая чистка текстильных поверхностей",
@@ -265,7 +265,7 @@
           "isActive": true
         },
         {
-          "id": 9,
+          "id": "9",
           "name": "Полировка кузова",
           "category": "polishing",
           "description": "Восстановительная полировка лакокрасочного покрытия",
@@ -296,9 +296,9 @@
       ]
     },
     {
-      "id": 4,
-      "cityId": 1,
-      "ownerId": 2,
+      "id": "4",
+      "cityId": "1",
+      "ownerId": "2",
       "name": "Чистый Город на Щербакова",
       "description": "Семейная автомойка с комнатой ожидания и детским уголком.",
       "price": 650,
@@ -329,7 +329,7 @@
       "breaks": [{ "start": "13:00", "end": "13:30" }],
       "services": [
         {
-          "id": 10,
+          "id": "10",
           "name": "Мойка кузова",
           "category": "body",
           "description": "Ручная мойка с сушкой",
@@ -338,7 +338,7 @@
           "isActive": true
         },
         {
-          "id": 11,
+          "id": "11",
           "name": "Комплекс для салона",
           "category": "salon",
           "description": "Пылесос, очистка пластика и стекол",
@@ -347,7 +347,7 @@
           "isActive": true
         },
         {
-          "id": 12,
+          "id": "12",
           "name": "Мойка днища",
           "category": "body",
           "description": "Очистка днища и колесных арок",
@@ -369,9 +369,9 @@
       ]
     },
     {
-      "id": 5,
-      "cityId": 1,
-      "ownerId": 3,
+      "id": "5",
+      "cityId": "1",
+      "ownerId": "3",
       "name": "Блеск Авто на Белинского",
       "description": "Детейлинг-центр с защитными покрытиями и услугами для салона.",
       "price": 900,
@@ -403,7 +403,7 @@
       "breaks": [],
       "services": [
         {
-          "id": 13,
+          "id": "13",
           "name": "Деликатная мойка",
           "category": "body",
           "description": "Бережная мойка кузова с защитным шампунем",
@@ -412,7 +412,7 @@
           "isActive": true
         },
         {
-          "id": 14,
+          "id": "14",
           "name": "Керамическое покрытие",
           "category": "protection",
           "description": "Нанесение защитного керамического состава",
@@ -421,7 +421,7 @@
           "isActive": true
         },
         {
-          "id": 15,
+          "id": "15",
           "name": "Уход за кожаным салоном",
           "category": "salon",
           "description": "Очистка и обработка кожаных поверхностей",
@@ -452,9 +452,9 @@
       ]
     },
     {
-          "id": 6,
-          "cityId": 2,
-          "ownerId": 1,
+          "id": "6",
+          "cityId": "2",
+          "ownerId": "1",
           "name": "WashNow Москва — Центр",
           "description": "Тестовая автомойка в центре Москвы.",
           "price": 900,
@@ -473,13 +473,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 16, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 900, "durationMinutes": 40, "isActive": true }],
+          "services": [{ "id": "16", "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 900, "durationMinutes": 40, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 7,
-          "cityId": 2,
-          "ownerId": 2,
+          "id": "7",
+          "cityId": "2",
+          "ownerId": "2",
           "name": "WashNow Москва — Север",
           "description": "Тестовая автомойка на севере Москвы.",
           "price": 750,
@@ -498,13 +498,13 @@
           "openingTime": "09:00",
           "closingTime": "23:00",
           "breaks": [],
-          "services": [{ "id": 17, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 750, "durationMinutes": 30, "isActive": true }],
+          "services": [{ "id": "17", "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 750, "durationMinutes": 30, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 8,
-          "cityId": 2,
-          "ownerId": 3,
+          "id": "8",
+          "cityId": "2",
+          "ownerId": "3",
           "name": "WashNow Москва — Юг",
           "description": "Тестовая автомойка на юге Москвы.",
           "price": 1200,
@@ -523,13 +523,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 18, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1200, "durationMinutes": 60, "isActive": true }],
+          "services": [{ "id": "18", "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1200, "durationMinutes": 60, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 9,
-          "cityId": 3,
-          "ownerId": 1,
+          "id": "9",
+          "cityId": "3",
+          "ownerId": "1",
           "name": "WashNow Санкт-Петербург — Центр",
           "description": "Тестовая автомойка в центре Санкт-Петербурга.",
           "price": 850,
@@ -548,13 +548,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 19, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 850, "durationMinutes": 40, "isActive": true }],
+          "services": [{ "id": "19", "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 850, "durationMinutes": 40, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 10,
-          "cityId": 3,
-          "ownerId": 2,
+          "id": "10",
+          "cityId": "3",
+          "ownerId": "2",
           "name": "WashNow Санкт-Петербург — Север",
           "description": "Тестовая автомойка на севере Санкт-Петербурга.",
           "price": 700,
@@ -573,13 +573,13 @@
           "openingTime": "09:00",
           "closingTime": "23:00",
           "breaks": [],
-          "services": [{ "id": 20, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 700, "durationMinutes": 30, "isActive": true }],
+          "services": [{ "id": "20", "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 700, "durationMinutes": 30, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 11,
-          "cityId": 3,
-          "ownerId": 3,
+          "id": "11",
+          "cityId": "3",
+          "ownerId": "3",
           "name": "WashNow Санкт-Петербург — Юг",
           "description": "Тестовая автомойка на юге Санкт-Петербурга.",
           "price": 1150,
@@ -598,13 +598,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 21, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1150, "durationMinutes": 60, "isActive": true }],
+          "services": [{ "id": "21", "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1150, "durationMinutes": 60, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 12,
-          "cityId": 4,
-          "ownerId": 1,
+          "id": "12",
+          "cityId": "4",
+          "ownerId": "1",
           "name": "WashNow Новосибирск — Центр",
           "description": "Тестовая автомойка в центре Новосибирска.",
           "price": 700,
@@ -623,13 +623,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 22, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 700, "durationMinutes": 40, "isActive": true }],
+          "services": [{ "id": "22", "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 700, "durationMinutes": 40, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 13,
-          "cityId": 4,
-          "ownerId": 2,
+          "id": "13",
+          "cityId": "4",
+          "ownerId": "2",
           "name": "WashNow Новосибирск — Север",
           "description": "Тестовая автомойка на севере Новосибирска.",
           "price": 600,
@@ -648,13 +648,13 @@
           "openingTime": "09:00",
           "closingTime": "23:00",
           "breaks": [],
-          "services": [{ "id": 23, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 600, "durationMinutes": 30, "isActive": true }],
+          "services": [{ "id": "23", "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 600, "durationMinutes": 30, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 14,
-          "cityId": 4,
-          "ownerId": 3,
+          "id": "14",
+          "cityId": "4",
+          "ownerId": "3",
           "name": "WashNow Новосибирск — Юг",
           "description": "Тестовая автомойка на юге Новосибирска.",
           "price": 1000,
@@ -673,13 +673,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 24, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1000, "durationMinutes": 60, "isActive": true }],
+          "services": [{ "id": "24", "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1000, "durationMinutes": 60, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 15,
-          "cityId": 5,
-          "ownerId": 1,
+          "id": "15",
+          "cityId": "5",
+          "ownerId": "1",
           "name": "WashNow Казань — Центр",
           "description": "Тестовая автомойка в центре Казани.",
           "price": 750,
@@ -698,13 +698,13 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 25, "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 750, "durationMinutes": 40, "isActive": true }],
+          "services": [{ "id": "25", "name": "Мойка кузова", "category": "body", "description": "Наружная мойка и сушка", "price": 750, "durationMinutes": 40, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 16,
-          "cityId": 5,
-          "ownerId": 2,
+          "id": "16",
+          "cityId": "5",
+          "ownerId": "2",
           "name": "WashNow Казань — Север",
           "description": "Тестовая автомойка на севере Казани.",
           "price": 650,
@@ -723,13 +723,13 @@
           "openingTime": "09:00",
           "closingTime": "23:00",
           "breaks": [],
-          "services": [{ "id": 26, "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 650, "durationMinutes": 30, "isActive": true }],
+          "services": [{ "id": "26", "name": "Экспресс-мойка", "category": "body", "description": "Быстрая мойка кузова", "price": 650, "durationMinutes": 30, "isActive": true }],
           "reviews": []
         },
         {
-          "id": 17,
-          "cityId": 5,
-          "ownerId": 3,
+          "id": "17",
+          "cityId": "5",
+          "ownerId": "3",
           "name": "WashNow Казань — Юг",
           "description": "Тестовая автомойка на юге Казани.",
           "price": 1100,
@@ -748,7 +748,7 @@
           "openingTime": "08:00",
           "closingTime": "22:00",
           "breaks": [],
-          "services": [{ "id": 27, "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1100, "durationMinutes": 60, "isActive": true }],
+          "services": [{ "id": "27", "name": "Комплексная мойка", "category": "complex", "description": "Мойка кузова и уборка салона", "price": 1100, "durationMinutes": 60, "isActive": true }],
       "reviews": []
     }
   ]

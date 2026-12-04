@@ -10,7 +10,7 @@ import type { CarwashId } from "./types";
 
 export const carwashQueryKeys = {
   all: ["carwashes"] as const,
-  byCity: (cityId: number | null) =>
+  byCity: (cityId: string | null) =>
     [...carwashQueryKeys.all, "city", cityId] as const,
   detail: (id: CarwashId | undefined) =>
     [...carwashQueryKeys.all, "detail", id] as const,
@@ -32,7 +32,7 @@ export const useCarwashesQuery = () => {
   return query;
 };
 
-export const useCarwashesByCityQuery = (cityId: number | null) => {
+export const useCarwashesByCityQuery = (cityId: string | null) => {
   const setCarwashes = useCarwashes((state) => state.setCarwashes);
   const query = useQuery({
     queryKey: carwashQueryKeys.byCity(cityId),
