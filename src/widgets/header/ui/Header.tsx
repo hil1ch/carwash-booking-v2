@@ -15,8 +15,8 @@ export const Header = () => {
   );
 
   return (
-    <header className="w-full h-(--header-height) border-b border-gray-200 sticky top-0 z-100 bg-white">
-      <div className="max-w-6xl py-4 mx-auto flex items-center justify-between">
+    <header className="w-full h-(--header-height) border-b border-gray-200 sticky top-0 z-100 bg-white px-5">
+      <div className="py-4 mx-auto flex items-center justify-between">
         <Link to={ROUTER_PATHS.CARWASHES} className="flex items-center gap-3">
           <img src={headerImage} alt="Логотип" width={36} />
           <span className="text-xl font-semibold">WashNow</span>
