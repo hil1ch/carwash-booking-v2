@@ -41,6 +41,11 @@ export const PhotosForm = () => {
             min: 1,
             message: "Добавьте хотя бы одну фотографию",
           },
+          {
+            type: "array",
+            max: MAX_PHOTOS_COUNT,
+            message: `Можно добавить не более ${MAX_PHOTOS_COUNT} фотографий`,
+          },
         ]}
       >
         <Upload

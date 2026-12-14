@@ -8,13 +8,13 @@ import { UISelect } from "../../../shared/ui/UISelect";
 import { useCitiesQuery } from "../../../entities/city";
 import { UIInputNumber } from "../../../shared/ui/UIInputNumber";
 import { AddressAutocompleteField } from "./AddressAutocompleteField";
+import type { CreateCarwashFormValues } from "../model/types";
 
 export const MainInfoForm = () => {
   const citiesQuery = useCitiesQuery();
 
-  const form = Form.useFormInstance();
-  const cityId = Form.useWatch("cityId");
-  const address = Form.useWatch("address", form) ?? "";
+  const form = Form.useFormInstance<CreateCarwashFormValues>();
+  const cityId = Form.useWatch("cityId", form);
   const selectedCity = citiesQuery.data?.find(
     (city) => String(city.id) === String(cityId),
   );
@@ -44,7 +44,7 @@ export const MainInfoForm = () => {
           {
             required: true,
             whitespace: true,
-            message: "Пожалуйста, введите город автомойки",
+            message: "Пожалуйста, выберите город автомойки",
           },
         ]}
         className="mb-0!"
@@ -53,6 +53,13 @@ export const MainInfoForm = () => {
       >
         <UISelect
           loading={citiesQuery.isPending}
+          onChange={() => {
+            form.setFieldsValue({
+              address: "",
+              latitude: undefined,
+              longitude: undefined,
+            });
+          }}
           options={citiesQuery.data?.map((city) => ({
             value: String(city.id),
             label: city.name,
@@ -63,52 +70,37 @@ export const MainInfoForm = () => {
         />
       </Form.Item>
       <Form.Item
-        label={
-          <span className="text-base font-semibold">
-            Адрес автомойки
-          </span>
-        }
+        label={<span className="text-base font-semibold">Адрес автомойки</span>}
         rules={[
           {
             required: true,
             whitespace: true,
             message: "Пожалуйста, введите адрес автомойки",
           },
+          {
+            validator: async (_, value?: string) => {
+              if (!value?.trim()) return;
+              const { latitude, longitude } = form.getFieldsValue(true);
+              if (
+                !selectedCity ||
+                !Number.isFinite(latitude) ||
+                !Number.isFinite(longitude)
+              ) {
+                throw new Error(
+                  "Выберите адрес из подсказок, чтобы определить координаты.",
+                );
+              }
+            },
+          },
         ]}
         name="address"
         className="w-full mb-0!"
         layout="vertical"
       >
-        {/* <AutoComplete
-          // options={addressSuggestions}
-          onSelect={(value, option) => {
-            // Сохранить выбранный адрес и его координаты в значениях формы.
-          }}
-          disabled={!selectedCity}
-          className="w-full"
-          showSearch={{
-            filterOption: false,
-            onSearch: (query) => {
-              if (selectedCity) {
-                //
-              }
-            },
-          }}
-        >
-          <UIInput
-            placeholder={
-              selectedCity
-                ? "Начните вводить адрес..."
-                : "Сначала выберите город"
-            }
-            className="w-full"
-          />
-        </AutoComplete> */}
         {selectedCity ? (
           <AddressAutocompleteField
             key={selectedCity.id}
             selectedCity={selectedCity}
-            address={address}
             form={form}
           />
         ) : (
@@ -128,7 +120,9 @@ export const MainInfoForm = () => {
         rules={[
           {
             required: true,
-            message: "Количество моечных постов должно быть не меньше 1",
+            type: "integer",
+            min: 1,
+            message: "Укажите целое число моечных постов от 1",
           },
         ]}
       >

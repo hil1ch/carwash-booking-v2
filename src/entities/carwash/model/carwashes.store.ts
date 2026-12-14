@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { Carwash } from "./types";
-import { createCarwash, getCarwashes } from "../../../shared/api/generated";
+import { createCarwash } from "../../../shared/api/generated";
 import type {
   ICreateCarwashDto,
   ICreatedCarwashDto,
@@ -57,13 +57,5 @@ export const useCarwashes = create<ICarwashStore>((set) => ({
     }));
   },
 
-  createCarwash: async (data) => {
-    const newCarwash = await createCarwash(data);
-
-    set({
-      carwashes: await getCarwashes(),
-    });
-
-    return newCarwash;
-  },
+  createCarwash,
 }));

@@ -1,35 +1,47 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { GeoapifyGeocoderAutocomplete } from "@geoapify/react-geocoder-autocomplete";
 import type { FormInstance } from "antd";
 import type { CityDto } from "../../../shared/api/generated";
+import type { CreateCarwashFormValues } from "../model/types";
 
 interface IAddressAutocomplete {
   id?: string;
+  value?: string;
+  "aria-invalid"?: boolean | "true" | "false";
+  "aria-describedby"?: string;
   selectedCity: CityDto;
-  address: string;
-  form: FormInstance;
+  form: FormInstance<CreateCarwashFormValues>;
 }
 
 export const AddressAutocompleteField = ({
   id,
+  value = "",
   selectedCity,
-  address,
   form,
+  "aria-invalid": ariaInvalid,
+  "aria-describedby": ariaDescribedBy,
 }: IAddressAutocomplete) => {
-  const [inputValue, setInputValue] = useState(address);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const input = containerRef.current?.querySelector("input");
-    if (input && id) {
-      input.id = id;
-    }
-  }, [id]);
+    if (!input) return;
+    if (id) input.id = id;
+    if (ariaInvalid) input.setAttribute("aria-invalid", String(ariaInvalid));
+    else input.removeAttribute("aria-invalid");
+    if (ariaDescribedBy)
+      input.setAttribute("aria-describedby", ariaDescribedBy);
+    else input.removeAttribute("aria-describedby");
+  }, [id, ariaInvalid, ariaDescribedBy]);
+
+  const updateText = (address: string) => {
+    form.setFieldsValue({ address, latitude: undefined, longitude: undefined });
+  };
 
   return (
     <div ref={containerRef} className="address-geocoder">
       <GeoapifyGeocoderAutocomplete
-        value={inputValue}
+        value={value}
         lang="ru"
         placeholder="Начните вводить адрес..."
         filterByCountryCode={["ru"]}
@@ -38,29 +50,27 @@ export const AddressAutocompleteField = ({
           lon: selectedCity.longitude,
         }}
         preprocessHook={(query) => `${query}, ${selectedCity.name}`}
-        onUserInput={(input) => {
-          form.setFieldsValue({
-            address: input,
-            latitude: undefined,
-            longitude: undefined,
-          });
-        }}
+        onUserInput={updateText}
         placeSelect={(feature) => {
-          const properties = feature?.properties;
-
-          if (
-            typeof properties?.formatted !== "string" ||
-            typeof properties?.lat !== "number" ||
-            typeof properties?.lon !== "number"
-          ) {
+          if (!feature) {
+            updateText("");
             return;
           }
 
-          setInputValue(properties.formatted);
+          const { formatted, lat, lon } = feature.properties ?? {};
+          if (
+            typeof formatted !== "string" ||
+            typeof lat !== "number" ||
+            typeof lon !== "number"
+          ) {
+            updateText(typeof formatted === "string" ? formatted : value);
+            return;
+          }
+
           form.setFieldsValue({
-            address: properties.formatted,
-            latitude: properties.lat,
-            longitude: properties.lon,
+            address: formatted,
+            latitude: lat,
+            longitude: lon,
           });
         }}
       />

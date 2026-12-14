@@ -11,11 +11,14 @@ import { useDisclosure } from "../../../shared/lib/useDisclosure";
 import { useCurrentSession } from "../../../entities/session";
 import { useCarwashesQuery } from "../../../entities/carwash/model/queries";
 import { useState } from "react";
-// import type { ICreateCarwashDto } from "../../../shared/api/generated";
+import type { CarwashId } from "../../../entities/carwash/model/types";
 
 export const OwnerCarwashesPage = () => {
   const serviceModal = useDisclosure();
-  const [selectedCarwashId, setSelectedCarwashId] = useState<string | number>();
+  const [selectedCarwashId, setSelectedCarwashId] = useState<CarwashId>();
+
+  const { data: session, isPending: isSessionPending } = useCurrentSession();
+  const ownerId = session?.ownerId;
 
   const {
     current,
@@ -28,11 +31,9 @@ export const OwnerCarwashesPage = () => {
   } = useCreateCarwashForm();
 
   const { data: carwashes = [] } = useCarwashesQuery();
-  const { data: session } = useCurrentSession();
-  const ownerId = session?.ownerId;
 
   const filteredCarwashes = carwashes.filter(
-    (carwash) => carwash.ownerId === ownerId,
+    (carwash) => !!ownerId && carwash.ownerId === ownerId,
   );
 
   const carwashesByOwner = filteredCarwashes.map((carwash) => ({
@@ -40,10 +41,9 @@ export const OwnerCarwashesPage = () => {
     value: carwash.id,
   }));
 
-  const activeCarwashId = selectedCarwashId ?? filteredCarwashes[0]?.id;
-  const selectedCarwash = filteredCarwashes.find(
-    (carwash) => carwash.id === activeCarwashId,
-  );
+  const selectedCarwash =
+    filteredCarwashes.find((carwash) => carwash.id === selectedCarwashId) ??
+    filteredCarwashes[0];
 
   return (
     <>
@@ -52,53 +52,68 @@ export const OwnerCarwashesPage = () => {
         Управление автомойками, услугами и ценами на них
       </p>
       <div className="flex items-center justify-between my-5">
-        {/* <Sort placeholder="Выбор автомойки" /> Вернуть после добавления реальных данных */}
         <UISelect
           size="large"
           options={carwashesByOwner}
           className="w-55 text-left"
-          value={selectedCarwashId ?? carwashesByOwner[0]?.value}
+          value={selectedCarwash?.id}
           onChange={setSelectedCarwashId}
         />
-        <UIButton iconStart={<Plus size={20} />} onClick={openModal}>
+        <UIButton
+          iconStart={<Plus size={20} />}
+          onClick={openModal}
+          disabled={!ownerId}
+        >
           Добавить автомойку
         </UIButton>
       </div>
-      <div className="flex items-stretch gap-3">
-        <img
-          alt="Изображение автомойки"
-          src={selectedCarwash?.image[0] ?? carwashImg}
-          className="max-w-32 h-auto rounded-lg"
-        />
-        <div className="flex flex-col gap-1">
-          <span className="font-semibold text-base">
-            {selectedCarwash?.name}
-          </span>
-          <div className="flex items-center gap-2 text-gray-500">
-            <MapPinIcon size={14} />
-            <span className="text-sm">{selectedCarwash?.location.address}</span>
+      {!isSessionPending && !ownerId && (
+        <p role="status">
+          Не удалось определить владельца. Войдите в аккаунт, чтобы добавить
+          автомойку.
+        </p>
+      )}
+      {selectedCarwash && (
+        <>
+          <div className="flex items-stretch gap-3">
+            <img
+              alt="Изображение автомойки"
+              src={selectedCarwash.image[0] ?? carwashImg}
+              className="max-w-32 h-auto rounded-lg"
+            />
+            <div className="flex flex-col gap-1">
+              <span className="font-semibold text-base">
+                {selectedCarwash.name}
+              </span>
+              <div className="flex items-center gap-2 text-gray-500">
+                <MapPinIcon size={14} />
+                <span className="text-sm">
+                  {selectedCarwash.location.address}
+                </span>
+              </div>
+              <UIButton
+                type="link"
+                className="self-start p-0! text-sm! mt-auto"
+                iconStart={<Pencil size={14} />}
+              >
+                Редактировать
+              </UIButton>
+            </div>
           </div>
-          <UIButton
-            type="link"
-            className="self-start p-0! text-sm! mt-auto"
-            iconStart={<Pencil size={14} />}
-          >
-            Редактировать
-          </UIButton>
-        </div>
-      </div>
-      <Divider />
-      <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold">Услуги</h3>
-        <UIButton
-          type="default"
-          iconStart={<Plus size={20} />}
-          onClick={serviceModal.open}
-        >
-          Добавить услугу
-        </UIButton>
-      </div>
-      <ServicesTable />
+          <Divider />
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold">Услуги</h3>
+            <UIButton
+              type="default"
+              iconStart={<Plus size={20} />}
+              onClick={serviceModal.open}
+            >
+              Добавить услугу
+            </UIButton>
+          </div>
+          <ServicesTable />
+        </>
+      )}
 
       {isModalOpen && (
         <CreateCarwashModal

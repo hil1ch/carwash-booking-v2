@@ -1,6 +1,6 @@
 import { UIModal } from "../../../shared/ui/UIModal";
 import { Form, Steps } from "antd";
-import type { FormInstance, FormProps } from "antd";
+import type { FormInstance } from "antd";
 import { UIButton } from "../../../shared/ui/UIButton";
 import { MainInfoForm } from "./MainInfoForm";
 import { ContactsForm } from "./ContactsForm";
@@ -14,10 +14,7 @@ interface ICreateCarwashModalProps {
   handleAction: () => void;
   goBack: () => void;
   form: FormInstance<CreateCarwashFormValues>;
-  onSubmit?: FormProps<CreateCarwashFormValues>["onFinish"];
 }
-
-const LAST_STEP = 2;
 
 export const CreateCarwashModal = ({
   isModalOpen,
@@ -26,19 +23,24 @@ export const CreateCarwashModal = ({
   handleAction,
   goBack,
   form,
-  onSubmit,
 }: ICreateCarwashModalProps) => {
   const footer = (
     <div className="flex w-full gap-4">
       <UIButton
         type="default"
         onClick={current === 0 ? closeModal : goBack}
+        
         className="w-full"
       >
         {current === 0 ? "Отмена" : "Назад"}
       </UIButton>
-      <UIButton type="primary" onClick={handleAction} className="w-full">
-        {current === LAST_STEP
+      <UIButton
+        type="primary"
+        onClick={handleAction}
+        
+        className="w-full"
+      >
+        {current === 2
           ? "Добавить автомойку"
           : current === 0
             ? "Продолжить"
@@ -67,15 +69,31 @@ export const CreateCarwashModal = ({
         className="my-5!"
       />
 
-      <Form
+      
+      <Form<CreateCarwashFormValues>
         form={form}
-        className="flex flex-col gap-7 w-full"
+        className="w-full"
         noValidate
-        onFinish={onSubmit}
+        
+        onSubmitCapture={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          handleAction();
+        }}
       >
-        {current === 0 && <MainInfoForm />}
-        {current === 1 && <ContactsForm />}
-        {current === 2 && <PhotosForm />}
+        <div hidden={current !== 0}>
+          <div className="flex w-full flex-col gap-7">
+            <MainInfoForm />
+          </div>
+        </div>
+        <div hidden={current !== 1}>
+          <div className="flex w-full flex-col gap-7">
+            <ContactsForm />
+          </div>
+        </div>
+        <div hidden={current !== 2}>
+          <PhotosForm />
+        </div>
       </Form>
     </UIModal>
   );
