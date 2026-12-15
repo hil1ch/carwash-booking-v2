@@ -47,7 +47,7 @@ export const DatePage = () => {
   };
 
   return (
-    <div className="max-w-6xl w-full mx-auto">
+    <div className="w-full mx-auto">
       <UIBreadcrumb
         items={createPagesBreadcrumb({
           pathname,

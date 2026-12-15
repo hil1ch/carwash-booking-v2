@@ -40,7 +40,7 @@ export const CarwashCarousel = ({
           </div>
         ))}
       </Carousel>
-      <ul className="flex gap-2 overflow-x-auto">
+      <ul className="flex gap-2">
         {carwashItem.image.map((image, index) => (
           <li key={`${image}-${index}`}>
             <button

@@ -25,10 +25,11 @@ export const CarWash = ({
   score,
   address,
   price,
-  isFavorite,
   href,
 }: ICarwashItemProps) => {
   const toggleFavorite = useCarwashes((state) => state.toggleFavorite);
+
+  const isFavorite = useCarwashes((state) => state.favoriteIds.includes(id));
 
   return (
     <div className="border border-blue-100 p-2 rounded-xl bg-white">

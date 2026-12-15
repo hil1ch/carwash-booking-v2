@@ -26,7 +26,7 @@ export const PaymentPage = () => {
         );
 
   return (
-    <div className="max-w-6xl w-full mx-auto">
+    <div className="w-full mx-auto">
       <div className="grid grid-cols-2 text-left gap-10">
         <div className="flex flex-col gap-5">
           <h5 className="font-semibold">Способ оплаты</h5>

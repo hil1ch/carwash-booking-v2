@@ -1,11 +1,11 @@
-import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getCarwashes,
   getCarwashesByCityId,
   getCarwashById,
+  getCarwashesByOwnerId,
 } from "../../../shared/api/generated";
-import { useCarwashes } from "./carwashes.store";
+import { createCarwash } from "../../../shared/api/generated";
 import type { Carwash, CarwashId } from "./types";
 
 export const carwashQueryKeys = {
@@ -14,26 +14,37 @@ export const carwashQueryKeys = {
     [...carwashQueryKeys.all, "city", cityId] as const,
   detail: (id: CarwashId | undefined) =>
     [...carwashQueryKeys.all, "detail", id] as const,
+  byOwner: (ownerId: string | null) =>
+    [...carwashQueryKeys.all, "owner", ownerId] as const,
 };
 
 export const useCarwashesQuery = () => {
-  const setCarwashes = useCarwashes((state) => state.setCarwashes);
   const query = useQuery({
     queryKey: carwashQueryKeys.all,
     queryFn: ({ signal }) => getCarwashes(signal),
   });
 
-  useEffect(() => {
-    if (query.data) {
-      setCarwashes(query.data);
-    }
-  }, [query.data, setCarwashes]);
+  return query;
+};
+
+export const useCarwashesByOwnerQuery = (ownerId: string | null) => {
+  const query = useQuery({
+    queryKey: carwashQueryKeys.byOwner(ownerId),
+    queryFn: ({ signal }) => {
+      if (ownerId === null) {
+        throw new Error("Пользователь не найден");
+      }
+
+      return getCarwashesByOwnerId(ownerId, signal);
+    },
+
+    enabled: Boolean(ownerId),
+  });
 
   return query;
 };
 
 export const useCarwashesByCityQuery = (cityId: string | null) => {
-  const setCarwashes = useCarwashes((state) => state.setCarwashes);
   const query = useQuery({
     queryKey: carwashQueryKeys.byCity(cityId),
     queryFn: ({ signal }) => {
@@ -45,12 +56,6 @@ export const useCarwashesByCityQuery = (cityId: string | null) => {
     },
     enabled: cityId !== null,
   });
-
-  useEffect(() => {
-    if (query.data) {
-      setCarwashes(query.data);
-    }
-  }, [query.data, setCarwashes]);
 
   return query;
 };
@@ -69,7 +74,6 @@ export const useCarwashQuery = (id: CarwashId | undefined) =>
   });
 
 export const useCreateCarwashMutation = () => {
-  const createCarwash = useCarwashes((state) => state.createCarwash);
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -88,7 +92,7 @@ export const useCreateCarwashMutation = () => {
             )
           : [...previous, created];
       });
-      
+
       void queryClient.invalidateQueries({ queryKey: carwashQueryKeys.all });
     },
   });

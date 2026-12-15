@@ -17,7 +17,6 @@ import {
   filterCarwashes,
   getPriceRange,
 } from "../../../features/filters/model/filterCarwashes";
-import { useCarwashes } from "../../../entities/carwash/model/carwashes.store";
 import { PAGINATION_PAGE_SIZE } from "../../../shared/constants/paginationPageSize";
 import { useSelectedCity } from "../../../entities/city";
 
@@ -28,8 +27,7 @@ export const CarWashesPage = () => {
 
   const cityId = useSelectedCity((state) => state.cityId);
   const query = useCarwashesByCityQuery(cityId);
-  const carwashes = useCarwashes((state) => state.carwashes);
-  const isInitialized = useCarwashes((state) => state.isInitialized);
+  const carwashes = useMemo(() => query.data ?? [], [query.data]);
 
   const defaultPriceRange = useMemo(() => {
     return getPriceRange(carwashes);
@@ -66,7 +64,7 @@ export const CarWashesPage = () => {
   };
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-var(--header-height)-2.5rem)] w-full max-w-6xl flex-col">
+    <div className="mx-auto flex h-[calc(100dvh-var(--header-height)-2.5rem)] w-full flex-col">
       <div className="my-5 flex w-full shrink-0 items-center justify-end gap-4">
         <Search searchValue={searchValue} onSearch={handleSearchChange} />
         <Sort
@@ -75,13 +73,16 @@ export const CarWashesPage = () => {
           setSorting={handleSortingChange}
         />
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_3fr] items-stretch gap-6">
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_4fr] items-stretch gap-6">
         <Filters
           defaultPriceRange={defaultPriceRange}
           onFiltersChange={resetPage}
         />
         <div className="flex min-h-0 flex-col">
-          {(query.isPending || (query.isSuccess && !isInitialized)) && (
+          {cityId === null && (
+            <p role="status">Выберите город, чтобы посмотреть автомойки.</p>
+          )}
+          {cityId !== null && query.isPending && (
             <Spin size="large" />
           )}
           {query.isError && (
@@ -95,14 +96,14 @@ export const CarWashesPage = () => {
               </UIButton>
             </div>
           )}
-          {query.isSuccess && isInitialized && sortedCarwashes.length === 0 && (
+          {query.isSuccess && sortedCarwashes.length === 0 && (
             <p>
               {normalizedSearchValue(searchValue)
                 ? "Автомойки по запросу не найдены."
                 : "Автомойки не найдены."}
             </p>
           )}
-          {query.isSuccess && isInitialized && sortedCarwashes.length > 0 && (
+          {query.isSuccess && sortedCarwashes.length > 0 && (
             <>
               <CarwashesList carwashes={paginatedItems} />
               <UIPagination

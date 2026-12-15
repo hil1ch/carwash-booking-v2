@@ -10,9 +10,7 @@ import { MENU_ITEMS } from "../config/menu-items";
 import { SelectCity } from "../../../features/select-city";
 
 export const Header = () => {
-  const favoriteCount = useCarwashes(
-    (state) => state.carwashes.filter((carwash) => carwash.isFavorite).length,
-  );
+  const favoriteCount = useCarwashes((state) => state.favoriteIds.length);
 
   return (
     <header className="w-full h-(--header-height) border-b border-gray-200 sticky top-0 z-100 bg-white px-5">

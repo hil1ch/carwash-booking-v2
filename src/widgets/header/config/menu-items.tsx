@@ -7,5 +7,5 @@ export const MENU_ITEMS = [
     path: ROUTER_PATHS.FAVORITE,
     icon: <Heart />,
   },
-  { name: "Войти", path: ROUTER_PATHS.SIGN_IN, icon: <User /> },
+  { name: "Личный кабинет", path: ROUTER_PATHS.USER, icon: <User /> },
 ];

@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Spin } from "antd";
 import { CarWash } from "../../../entities/carwash";
 import { useCarwashesQuery } from "../../../entities/carwash/model/queries";
@@ -9,9 +10,16 @@ import { PAGINATION_PAGE_SIZE } from "../../../shared/constants/paginationPageSi
 
 export const FavoritePage = () => {
   const query = useCarwashesQuery();
-  const carwashes = useCarwashes((state) => state.carwashes);
-  const isInitialized = useCarwashes((state) => state.isInitialized);
-  const favoriteCarwashes = carwashes.filter((carwash) => carwash.isFavorite);
+
+  const favoriteIds = useCarwashes((state) => state.favoriteIds);
+
+  const favoriteCarwashes = useMemo(
+    () =>
+      (query.data ?? []).filter((carwash) =>
+        favoriteIds.includes(carwash.id),
+      ),
+    [query.data, favoriteIds],
+  );
 
   const { currentPage, setCurrentPage, paginatedItems } = usePagination(
     favoriteCarwashes,
@@ -25,7 +33,7 @@ export const FavoritePage = () => {
         Сохраненные автомойки, которые вам понравились
       </p>
       <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
-        {(query.isPending || (query.isSuccess && !isInitialized)) && (
+        {query.isPending && (
           <li>
             <Spin size="large" />
           </li>
@@ -35,11 +43,10 @@ export const FavoritePage = () => {
             Не удалось загрузить автомойки: {query.error.message}
           </li>
         )}
-        {query.isSuccess && isInitialized && favoriteCarwashes.length === 0 && (
+        {query.isSuccess && favoriteCarwashes.length === 0 && (
           <li>В избранном пока нет автомоек.</li>
         )}
         {query.isSuccess &&
-          isInitialized &&
           paginatedItems?.map((carwash) => (
             <li key={carwash.id}>
               <CarWash
@@ -50,7 +57,7 @@ export const FavoritePage = () => {
                 score={getAverageReviewRating(carwash.reviews)}
                 address={`${carwash.location.city}, ${carwash.location.address}`}
                 price={carwash.price}
-                isFavorite={carwash.isFavorite}
+                isFavorite
                 href={`/carwashes/${carwash.id}`}
               />
             </li>

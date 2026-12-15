@@ -6,7 +6,7 @@ const successLottie = new URL("../assets/Success.lottie", import.meta.url).href;
 
 export const SuccessPage = () => {
   return (
-    <div className="max-w-6xl w-full mx-auto">
+    <div className="w-full mx-auto">
       <div className="flex flex-col gap-5 max-w-2xl w-full mx-auto">
         <DotLottieReact
           src={successLottie}

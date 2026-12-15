@@ -32,7 +32,7 @@ export const CarwashPage = () => {
   );
 
   return (
-    <div className="max-w-6xl w-full h-[calc(100dvh-var(--header-height)-2.5rem)] mx-auto flex flex-col overflow-hidden">
+    <div className="w-full h-[calc(100dvh-var(--header-height)-2.5rem)] mx-auto flex flex-col overflow-hidden">
       <UIBreadcrumb
         items={createPagesBreadcrumb({
           pathname,

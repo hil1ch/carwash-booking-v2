@@ -132,14 +132,24 @@ export const getCities = (signal?: AbortSignal): Promise<CityDto[]> =>
 export const getCarwashesByCityId = (
   cityId: string,
   signal?: AbortSignal,
-): Promise<ICarwashDto[]> =>
-  apiRequest<ICarwashDto[]>(`/carwashes?cityId=${cityId}`, { signal });
+): Promise<ICarwashDto[]> => {
+  const params = new URLSearchParams({
+    _where: JSON.stringify({ cityId: { eq: cityId } }),
+  });
+
+  return apiRequest<ICarwashDto[]>(`/carwashes?${params}`, { signal });
+};
 
 export const getCarwashesByOwnerId = (
   ownerId: string,
   signal?: AbortSignal,
-): Promise<ICarwashDto[]> =>
-  apiRequest<ICarwashDto[]>(`/carwashes?ownerId=${ownerId}`, { signal });
+): Promise<ICarwashDto[]> => {
+  const params = new URLSearchParams({
+    _where: JSON.stringify({ ownerId: { eq: ownerId } }),
+  });
+
+  return apiRequest<ICarwashDto[]>(`/carwashes?${params}`, { signal });
+};
 
 export const getCarwashById = (
   id: CarwashId,

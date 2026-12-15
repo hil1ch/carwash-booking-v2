@@ -9,7 +9,7 @@ import { useCreateCarwashForm } from "../../../features/create-carwash/model/use
 import { CreateServiceModal } from "../../../features/service";
 import { useDisclosure } from "../../../shared/lib/useDisclosure";
 import { useCurrentSession } from "../../../entities/session";
-import { useCarwashesQuery } from "../../../entities/carwash/model/queries";
+import { useCarwashesByOwnerQuery } from "../../../entities/carwash/model/queries";
 import { useState } from "react";
 import type { CarwashId } from "../../../entities/carwash/model/types";
 
@@ -30,20 +30,19 @@ export const OwnerCarwashesPage = () => {
     openModal,
   } = useCreateCarwashForm();
 
-  const { data: carwashes = [] } = useCarwashesQuery();
-
-  const filteredCarwashes = carwashes.filter(
-    (carwash) => !!ownerId && carwash.ownerId === ownerId,
+  const { data: carwashesByOwner = [] } = useCarwashesByOwnerQuery(
+    ownerId ?? null,
   );
-
-  const carwashesByOwner = filteredCarwashes.map((carwash) => ({
+  const carwashOptions = carwashesByOwner.map((carwash) => ({
     label: carwash.name,
     value: carwash.id,
   }));
 
   const selectedCarwash =
-    filteredCarwashes.find((carwash) => carwash.id === selectedCarwashId) ??
-    filteredCarwashes[0];
+    carwashesByOwner.find((carwash) => carwash.id === selectedCarwashId) ??
+    carwashesByOwner[0];
+
+  // const servicesByCarwash = selectedCarwash?.services ?? [];
 
   return (
     <>
@@ -54,7 +53,7 @@ export const OwnerCarwashesPage = () => {
       <div className="flex items-center justify-between my-5">
         <UISelect
           size="large"
-          options={carwashesByOwner}
+          options={carwashOptions}
           className="w-55 text-left"
           value={selectedCarwash?.id}
           onChange={setSelectedCarwashId}
