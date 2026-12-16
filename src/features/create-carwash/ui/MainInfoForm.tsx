@@ -1,4 +1,4 @@
-import { Form } from "antd";
+import { Form, Input } from "antd";
 import { UIInput } from "../../../shared/ui/UIInput";
 import { UITextArea } from "../../../shared/ui/UITextArea";
 import { WorkingDaysField } from "./WorkingDaysField";
@@ -106,6 +106,12 @@ export const MainInfoForm = () => {
         ) : (
           <UIInput disabled placeholder="Сначала выберите город" />
         )}
+      </Form.Item>
+      <Form.Item name="latitude" hidden>
+        <Input type="hidden" />
+      </Form.Item>
+      <Form.Item name="longitude" hidden>
+        <Input type="hidden" />
       </Form.Item>
       <WashWaysField />
       <Form.Item

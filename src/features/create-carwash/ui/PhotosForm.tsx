@@ -7,7 +7,6 @@ const normalizeFileList: NonNullable<FormItemProps["getValueFromEvent"]> = (
 ) => event.fileList;
 
 const MAX_PHOTOS_COUNT = 10;
-const MAX_FILE_SIZE = 2 * 1024 * 1024;
 
 export const PhotosForm = () => {
   const [messageApi, contextHolder] = message.useMessage();
@@ -16,11 +15,6 @@ export const PhotosForm = () => {
     const isJpgOrPng = ["image/jpeg", "image/png"].includes(file.type);
     if (!isJpgOrPng) {
       messageApi.error("Можно загрузить только изображения JPG или PNG");
-      return Upload.LIST_IGNORE;
-    }
-
-    if (file.size > MAX_FILE_SIZE) {
-      messageApi.error("Размер фотографии не должен превышать 2 МБ");
       return Upload.LIST_IGNORE;
     }
 

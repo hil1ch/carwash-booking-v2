@@ -14,6 +14,8 @@ interface ICreateCarwashModalProps {
   handleAction: () => void;
   goBack: () => void;
   form: FormInstance<CreateCarwashFormValues>;
+  onFinish: (values: CreateCarwashFormValues) => void;
+  isSubmitting?: boolean;
 }
 
 export const CreateCarwashModal = ({
@@ -23,6 +25,8 @@ export const CreateCarwashModal = ({
   handleAction,
   goBack,
   form,
+  onFinish,
+  isSubmitting = false,
 }: ICreateCarwashModalProps) => {
   const footer = (
     <div className="flex w-full gap-4">
@@ -37,7 +41,8 @@ export const CreateCarwashModal = ({
       <UIButton
         type="primary"
         onClick={handleAction}
-        
+        loading={isSubmitting}
+        disabled={isSubmitting}
         className="w-full"
       >
         {current === 2
@@ -74,12 +79,7 @@ export const CreateCarwashModal = ({
         form={form}
         className="w-full"
         noValidate
-        
-        onSubmitCapture={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          handleAction();
-        }}
+        onFinish={onFinish}
       >
         <div hidden={current !== 0}>
           <div className="flex w-full flex-col gap-7">

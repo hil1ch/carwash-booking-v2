@@ -81,6 +81,22 @@ export const useCreateCarwashMutation = () => {
     retry: false,
     onSuccess: async (created) => {
       await queryClient.cancelQueries({
+        queryKey: carwashQueryKeys.byOwner(created.ownerId),
+        exact: true,
+      });
+      queryClient.setQueryData<Carwash[]>(
+        carwashQueryKeys.byOwner(created.ownerId),
+        (previous) => {
+          if (!previous) return [created];
+          return previous.some(({ id }) => id === created.id)
+            ? previous.map((carwash) =>
+                carwash.id === created.id ? created : carwash,
+              )
+            : [...previous, created];
+        },
+      );
+
+      await queryClient.cancelQueries({
         queryKey: carwashQueryKeys.all,
         exact: true,
       });
@@ -94,6 +110,14 @@ export const useCreateCarwashMutation = () => {
       });
 
       void queryClient.invalidateQueries({ queryKey: carwashQueryKeys.all });
+      void queryClient.invalidateQueries({
+        queryKey: carwashQueryKeys.byOwner(created.ownerId),
+      });
+      if (created.cityId) {
+        void queryClient.invalidateQueries({
+          queryKey: carwashQueryKeys.byCity(created.cityId),
+        });
+      }
     },
   });
 };

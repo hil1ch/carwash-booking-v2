@@ -45,6 +45,11 @@ export const AddressAutocompleteField = ({
         lang="ru"
         placeholder="Начните вводить адрес..."
         filterByCountryCode={["ru"]}
+        filterByCircle={{
+          lat: selectedCity.latitude,
+          lon: selectedCity.longitude,
+          radiusMeters: 50000,
+        }}
         biasByProximity={{
           lat: selectedCity.latitude,
           lon: selectedCity.longitude,

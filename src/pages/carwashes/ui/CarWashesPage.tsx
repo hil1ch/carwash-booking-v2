@@ -27,7 +27,10 @@ export const CarWashesPage = () => {
 
   const cityId = useSelectedCity((state) => state.cityId);
   const query = useCarwashesByCityQuery(cityId);
-  const carwashes = useMemo(() => query.data ?? [], [query.data]);
+  const carwashes = useMemo(
+    () => (query.data ?? []).filter((carwash) => carwash.services.length > 0),
+    [query.data],
+  );
 
   const defaultPriceRange = useMemo(() => {
     return getPriceRange(carwashes);
